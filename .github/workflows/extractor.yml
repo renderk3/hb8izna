@@ -1,0 +1,48 @@
+name: Extract All iOS 27 Icons (decant)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  extract-icons:
+    runs-on: xcode-27
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Apple environment
+        run: |
+          sw_vers
+          xcodebuild -version
+
+      - name: Confirm iOS 27 simulator runtime is present
+        run: xcrun simctl list runtimes
+
+      - name: Clone decant
+        run: |
+          git clone https://github.com/kylebshr/decant
+          chmod +x decant/decant
+
+      - name: List every extractable icon
+        working-directory: decant
+        run: ./decant --list
+
+      - name: Extract every icon from the runtime
+        working-directory: decant
+        run: ./decant
+        # writes one <AppName>.icon bundle per app into decant/icons/
+
+      - name: Move bundles to output
+        run: |
+          mkdir -p output
+          mv decant/icons output/icons
+          echo "=== EXTRACTED BUNDLES ==="
+          find output/icons -maxdepth 2 | sort
+
+      - name: Upload extracted .icon bundles
+        uses: actions/upload-artifact@v4
+        with:
+          name: iOS-27-icon-bundles
+          path: output/icons
+          if-no-files-found: error

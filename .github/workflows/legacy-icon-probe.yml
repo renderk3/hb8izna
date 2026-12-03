@@ -1,0 +1,238 @@
+name: S3 Legacy Icon Probe
+
+# Question this answers: what does Apple's own toolchain do with an old-style
+# (iOS 18) bitmap icon set (Any + Dark + Tinted)?
+#   Part 1: compile it with actool for iOS 18 / 26 / 27 and inspect the Assets.car.
+#           Does an icon stack appear, or only the flat bitmaps?
+#   Part 2: install three dummy apps in the iOS simulator (different SDK stamps)
+#           and screenshot the home screen in Light and Dark.
+
+on:
+  workflow_dispatch:
+    inputs:
+      legacy_dir:
+        description: 'Folder with the 3 old bitmaps. File names must contain Light (or Any), Dark and Tint, e.g. legacy-probe/Messenger'
+        required: true
+        default: 'legacy-probe/Messenger'
+        type: string
+      output_dir:
+        description: 'Output folder'
+        required: false
+        default: 'probe-output'
+        type: string
+
+permissions:
+  contents: write
+
+env:
+  LEGACY_DIR: ${{ inputs.legacy_dir }}
+  OUTPUT_DIR: ${{ inputs.output_dir || 'probe-output' }}
+
+jobs:
+  probe:
+    runs-on: xcode-27
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Tool versions
+        shell: bash
+        run: |
+          sw_vers
+          xcodebuild -version
+          xcrun actool --version || true
+          xcrun --find assetutil || true
+          xcrun --find vtool || true
+          echo "--- simulator runtimes ---"
+          xcrun simctl list runtimes || true
+
+      - name: Build the legacy asset catalog
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          LEGACY="${LEGACY_DIR%/}"; LEGACY="${LEGACY#./}"
+          OUT="${OUTPUT_DIR%/}";    OUT="${OUT#./}"
+          case "$OUT" in ""|"."|".."|/*|.git|.git/*) echo "::error::Unsafe output folder"; exit 1;; esac
+          [[ -d "$LEGACY" ]] || { echo "::error::Folder not found: $LEGACY"; exit 1; }
+
+          NAME="$(basename "$LEGACY")"
+          WORK="$RUNNER_TEMP/probe"
+          rm -rf "$WORK"; mkdir -p "$WORK"
+
+          pick() { find "$LEGACY" -maxdepth 1 -type f -iname "*$1*.png" | sort | head -n1; }
+          ANY="$(pick light)"; [[ -n "$ANY" ]] || ANY="$(pick any)"
+          DARK="$(pick dark)"
+          TINT="$(pick tint)"
+
+          for v in ANY DARK TINT; do
+            if [[ -z "${!v}" ]]; then
+              echo "::error::Could not find the $v bitmap in $LEGACY. Files present:"
+              ls -la "$LEGACY"
+              exit 1
+            fi
+          done
+
+          SET="$WORK/Assets.xcassets/AppIcon.appiconset"
+          mkdir -p "$SET"
+          cp "$ANY"  "$SET/Any.png"
+          cp "$DARK" "$SET/Dark.png"
+          cp "$TINT" "$SET/Tinted.png"
+          echo '{"info":{"author":"xcode","version":1}}' > "$WORK/Assets.xcassets/Contents.json"
+          cat > "$SET/Contents.json" <<'JSON'
+          {
+            "images": [
+              { "filename": "Any.png",    "idiom": "universal", "platform": "ios", "size": "1024x1024" },
+              { "appearances": [{ "appearance": "luminosity", "value": "dark"   }],
+                "filename": "Dark.png",   "idiom": "universal", "platform": "ios", "size": "1024x1024" },
+              { "appearances": [{ "appearance": "luminosity", "value": "tinted" }],
+                "filename": "Tinted.png", "idiom": "universal", "platform": "ios", "size": "1024x1024" }
+            ],
+            "info": { "author": "xcode", "version": 1 }
+          }
+          JSON
+
+          mkdir -p "$OUT/$NAME"
+          {
+            echo "== Source bitmaps =="
+            echo "Any:    $ANY"
+            echo "Dark:   $DARK"
+            echo "Tinted: $TINT"
+            for f in Any Dark Tinted; do
+              echo "-- $f.png"
+              sips -g pixelWidth -g pixelHeight -g hasAlpha "$SET/$f.png" | tail -n +2
+            done
+          } | tee "$OUT/$NAME/summary.txt"
+
+          echo "NAME=$NAME"     >> "$GITHUB_ENV"
+          echo "WORK=$WORK"     >> "$GITHUB_ENV"
+          echo "OUTPUT_DIR=$OUT" >> "$GITHUB_ENV"
+
+      - name: Part 1 - compile with actool and inspect Assets.car
+        shell: bash
+        run: |
+          set -uo pipefail
+          RES="$OUTPUT_DIR/$NAME"
+
+          cat > "$WORK/summarize.py" <<'PY'
+          import json, sys, collections
+          data = json.load(open(sys.argv[1]))
+          rows = [e for e in data if isinstance(e, dict)]
+          print("entries:", len(rows))
+          for k, n in collections.Counter(e.get("AssetType", "?") for e in rows).most_common():
+              print(f"  AssetType {k!r}: {n}")
+          print("icon / stack / layer / glass related entries:")
+          for e in rows:
+              blob = json.dumps(e).lower()
+              if any(w in blob for w in ("stack", "layer", "glass", "iconimage", "icon group")):
+                  print("  ", {k: e[k] for k in e if k in ("AssetType", "Name", "RenditionName", "Appearance", "Idiom", "PixelWidth", "Scale", "Opacity")})
+          PY
+
+          for T in 18.0 26.0 27.0; do
+            D="$RES/actool-$T"; mkdir -p "$D"
+            echo "=== actool, deployment target $T ==="
+            xcrun actool "$WORK/Assets.xcassets" \
+              --compile "$D" \
+              --platform iphoneos \
+              --target-device iphone --target-device ipad \
+              --minimum-deployment-target "$T" \
+              --app-icon AppIcon \
+              --output-partial-info-plist "$D/partial.plist" \
+              --errors --warnings --notices > "$D/actool.log" 2>&1 \
+              || echo "actool FAILED for $T (see $D/actool.log)"
+            tail -n 15 "$D/actool.log" || true
+
+            if [[ -f "$D/Assets.car" ]]; then
+              xcrun assetutil --info "$D/Assets.car" > "$D/assetutil.json" 2> "$D/assetutil.err" || true
+              {
+                echo
+                echo "== actool target $T =="
+                ls -l "$D/Assets.car" | awk '{print "Assets.car bytes:", $5}'
+                shasum -a 256 "$D/Assets.car" | cut -c1-16 | sed 's/^/sha256: /'
+                python3 "$WORK/summarize.py" "$D/assetutil.json" 2>&1 || echo "(could not parse assetutil output)"
+              } | tee -a "$RES/summary.txt"
+            fi
+          done
+
+      - name: Part 2 - simulator screenshots (best effort)
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          RES="$OUTPUT_DIR/$NAME"
+          ARCH="$(uname -m)"
+
+          # Pick the newest installed iPhone simulator.
+          read -r UDID RUNTIME < <(python3 - <<'PY'
+          import json, subprocess
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "-j", "devices", "available"]))
+          best = None
+          for rt in sorted(d["devices"]):
+              if "iOS" not in rt: continue
+              for x in d["devices"][rt]:
+                  if x["name"].startswith("iPhone"): best = (x["udid"], rt)
+          print(*best)
+          PY
+          )
+          echo "Simulator: $UDID ($RUNTIME)" | tee -a "$RES/summary.txt"
+
+          printf 'int main(void){return 0;}\n' > "$WORK/main.c"
+          xcrun --sdk iphonesimulator clang -arch "$ARCH" -target "$ARCH-apple-ios18.0-simulator" -o "$WORK/Probe.bin" "$WORK/main.c"
+
+          # tag | display name | actool target for the car | SDK stamp
+          #  A: car compiled for 18, binary stamped SDK 18  (what an old app looks like)
+          #  B: car compiled for 18, binary stamped SDK 27  (isolates the SDK stamp)
+          #  C: car compiled for 27, binary stamped SDK 27  (a freshly rebuilt app)
+          for ROW in "a:A-old:18.0:18.0" "b:B-mix:18.0:27.0" "c:C-new:27.0:27.0"; do
+            IFS=: read -r TAG LABEL CAR SDK <<< "$ROW"
+            APP="$WORK/$TAG/Probe.app"; mkdir -p "$APP"
+
+            xcrun vtool -set-build-version 7 18.0 "$SDK" -replace -output "$APP/Probe" "$WORK/Probe.bin"
+            cp "$RES/actool-$CAR/Assets.car" "$APP/Assets.car"
+
+            cat > "$APP/Info.plist" <<PL
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>CFBundleIdentifier</key><string>probe.$TAG</string>
+            <key>CFBundleExecutable</key><string>Probe</string>
+            <key>CFBundleName</key><string>$LABEL</string>
+            <key>CFBundleDisplayName</key><string>$LABEL</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+            <key>CFBundleVersion</key><string>1</string>
+            <key>CFBundleShortVersionString</key><string>1.0</string>
+            <key>CFBundleIconName</key><string>AppIcon</string>
+            <key>MinimumOSVersion</key><string>18.0</string>
+            <key>UIDeviceFamily</key><array><integer>1</integer></array>
+            <key>CFBundleSupportedPlatforms</key><array><string>iPhoneSimulator</string></array>
+          </dict></plist>
+          PL
+            /usr/libexec/PlistBuddy -c "Merge $RES/actool-$CAR/partial.plist" "$APP/Info.plist" || true
+            codesign --force --sign - "$APP"
+          done
+
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          for TAG in a b c; do xcrun simctl install "$UDID" "$WORK/$TAG/Probe.app"; done
+          sleep 10
+
+          for MODE in light dark; do
+            xcrun simctl ui "$UDID" appearance "$MODE"
+            sleep 4
+            xcrun simctl io "$UDID" screenshot "$RES/home-$MODE.png"
+          done
+          xcrun simctl shutdown "$UDID" || true
+
+      - name: Commit results
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$OUTPUT_DIR/"
+          if git diff --cached --quiet; then echo "Nothing to commit."; exit 0; fi
+          git commit -m "Legacy icon probe: ${NAME:-unknown}"
+          git pull --rebase --autostash
+          git push

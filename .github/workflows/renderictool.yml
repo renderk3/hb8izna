@@ -1,0 +1,148 @@
+name: S2 Render Icon Composer Icons
+
+on:
+  workflow_dispatch:
+    inputs:
+      path:
+        description: 'One .icon bundle (e.g. icons/Messenger.icon) OR a folder of .icon bundles (e.g. icons)'
+        required: false
+        default: 'icons'
+        type: string
+      output_dir:
+        description: 'Output folder (rendered PNGs + validation report)'
+        required: false
+        default: 'output'
+        type: string
+  push:
+    paths:
+      - "icons/**"
+
+permissions:
+  contents: write
+
+env:
+  SRC_PATH: ${{ inputs.path || 'icons' }}
+  OUTPUT_DIR: ${{ inputs.output_dir || 'output' }}
+
+jobs:
+  render-icons:
+    runs-on: xcode-27
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Locate ictool
+        shell: bash
+        run: |
+          set -euo pipefail
+          sw_vers
+          xcodebuild -version
+
+          ICTOOL="$(xcode-select -p)/../Applications/Icon Composer.app/Contents/Executables/ictool"
+          if [[ ! -x "$ICTOOL" ]]; then
+            echo "::error::ictool not found at: $ICTOOL"
+            find "$(xcode-select -p)/.." -name ictool -type f 2>/dev/null || true
+            exit 1
+          fi
+          echo "ictool: $ICTOOL"
+          echo "ICTOOL=$ICTOOL" >> "$GITHUB_ENV"
+
+      - name: Render icons
+        shell: bash
+        run: |
+          set -uo pipefail
+          # Assume failure until the loop finishes, so a crash can't pass silently.
+          echo "RENDER_FAILURES=1" >> "$GITHUB_ENV"
+
+          SRC="${SRC_PATH%/}"; SRC="${SRC#./}"
+          OUT="${OUTPUT_DIR%/}"; OUT="${OUT#./}"
+
+          case "$OUT" in
+            ""|"."|".."|/*|.git|.git/*) echo "::error::Unsafe output folder: '$OUTPUT_DIR'"; exit 1;;
+          esac
+          if [[ "$SRC" == "$OUT" || "$SRC" == "$OUT"/* ]]; then
+            echo "::error::Input must not be the output folder or inside it."; exit 1
+          fi
+          [[ -d "$SRC" ]] || { echo "::error::Not found (or not a folder): $SRC"; exit 1; }
+
+          shopt -s nullglob
+          if [[ "$SRC" == *.icon ]]; then
+            ICONS=("$SRC")
+            REPORT="$OUT/validation-report-$(basename "$SRC" .icon).txt"
+            mkdir -p "$OUT"
+            rm -rf "$OUT/$(basename "$SRC" .icon)"      # single mode: keep other icons' renders
+          else
+            ICONS=("$SRC"/*.icon)
+            [[ ${#ICONS[@]} -gt 0 ]] || { echo "::error::No .icon bundles in $SRC/"; exit 1; }
+            REPORT="$OUT/validation-report.txt"
+            rm -rf "$OUT"; mkdir -p "$OUT"               # batch mode: start clean
+          fi
+          echo "REPORT_FILE=$REPORT" >> "$GITHUB_ENV"
+
+          {
+            echo "ictool validation"
+            echo "================="
+            xcodebuild -version
+            echo "ictool: $ICTOOL"
+            echo
+          } > "$REPORT"
+
+          RENDITIONS=(Default Dark TintedLight TintedDark ClearLight ClearDark)
+          FAILED=0; RENDERED=0
+
+          for ICON in "${ICONS[@]}"; do
+            NAME="$(basename "$ICON" .icon)"
+            mkdir -p "$OUT/$NAME"
+            echo "$NAME  ($ICON)" >> "$REPORT"
+            ICON_FAILED=0
+
+            for R in "${RENDITIONS[@]}"; do
+              if "$ICTOOL" "$ICON" --export-image --output-file "$OUT/$NAME/$R.png" \
+                   --platform iOS --rendition "$R" --width 1024 --height 1024 --scale 1
+              then
+                echo "  PASS  $R.png" >> "$REPORT"; RENDERED=$((RENDERED + 1))
+              else
+                echo "  FAIL  $R.png" >> "$REPORT"; ICON_FAILED=1; FAILED=$((FAILED + 1))
+              fi
+            done
+
+            if [[ $ICON_FAILED -eq 0 ]]; then echo "  RESULT: PASS" >> "$REPORT"; else echo "  RESULT: FAIL" >> "$REPORT"; fi
+            echo >> "$REPORT"
+          done
+
+          echo "Rendered: $RENDERED   Failed: $FAILED" | tee -a "$REPORT"
+          echo "RENDER_FAILURES=$FAILED" >> "$GITHUB_ENV"
+
+      - name: Show report
+        if: always()
+        shell: bash
+        run: |
+          find "$OUTPUT_DIR" -type f | sort
+          echo
+          cat "${REPORT_FILE:-$OUTPUT_DIR/validation-report.txt}" 2>/dev/null || true
+
+      - name: Commit rendered icons
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$OUTPUT_DIR/"
+          if git diff --cached --quiet; then echo "No output changes to commit."; exit 0; fi
+          git commit -m "Render Icon Composer icons"
+          git pull --rebase --autostash
+          git push
+
+      - name: Fail if any render failed
+        if: always()
+        shell: bash
+        run: |
+          if [[ "${RENDER_FAILURES:-1}" != "0" ]]; then
+            echo "::error::One or more renders failed."
+            exit 1
+          fi
+          echo "All renders passed."

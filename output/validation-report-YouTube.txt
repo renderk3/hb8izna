@@ -1,0 +1,16 @@
+ictool validation
+=================
+Xcode 27.1
+Build version 27A9275
+ictool: /Applications/Xcode_27.1.app/Contents/Developer/../Applications/Icon Composer.app/Contents/Executables/ictool
+
+YouTube  (icons/YouTube.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Rendered: 6   Failed: 0

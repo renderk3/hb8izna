@@ -1,0 +1,44 @@
+== Source bitmaps ==
+Any:    legacy-probe/Messenger/AppIcon__AppIcon-Any.png
+Dark:   legacy-probe/Messenger/AppIcon__AppIcon-Dark.png
+Tinted: legacy-probe/Messenger/AppIcon__AppIcon-Tinted.png
+-- Any.png
+  pixelWidth: 1024
+  pixelHeight: 1024
+  hasAlpha: no
+-- Dark.png
+  pixelWidth: 1024
+  pixelHeight: 1024
+  hasAlpha: yes
+-- Tinted.png
+  pixelWidth: 1024
+  pixelHeight: 1024
+  hasAlpha: no
+
+== actool target 18.0 ==
+Assets.car bytes: 100472
+sha256: 00aa5026a5b149ea
+entries: 9
+  AssetType 'Icon Image': 6
+  AssetType 'MultiSized Image': 2
+  AssetType '?': 1
+icon / stack / layer / glass related entries:
+
+== actool target 26.0 ==
+Assets.car bytes: 100472
+sha256: 309eae14b6babd83
+entries: 9
+  AssetType 'Icon Image': 6
+  AssetType 'MultiSized Image': 2
+  AssetType '?': 1
+icon / stack / layer / glass related entries:
+
+== actool target 27.0 ==
+Assets.car bytes: 100472
+sha256: 9b0616f871b99ae0
+entries: 9
+  AssetType 'Icon Image': 6
+  AssetType 'MultiSized Image': 2
+  AssetType '?': 1
+icon / stack / layer / glass related entries:
+Simulator: 6258D2C3-165A-44AB-BB24-00C7C434F5C8 (com.apple.CoreSimulator.SimRuntime.iOS-27-2-iPhone19-4)

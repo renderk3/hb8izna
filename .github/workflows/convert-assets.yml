@@ -129,10 +129,19 @@ jobs:
             echo "Mode: SINGLE IPA -> $SAFE"
             EX="$RUNNER_TEMP/ipa-extract"
             rm -rf "$EX"; mkdir -p "$EX"
-            unzip -q -o "$FILE" 'Payload/*/Assets.car' -d "$EX" || true
+            unzip -q -o "$FILE" 'Payload/*/Assets.car' 'Payload/*/Info.plist' -d "$EX" || true
             CAR="$(find "$EX/Payload" -maxdepth 2 -name Assets.car -type f 2>/dev/null | head -n 1)"
             [ -n "$CAR" ] || { echo "::error::No top-level Assets.car in this IPA."; exit 1; }
             cp "$CAR" "$STAGE/$SAFE.car"
+            # The app's primary icon name tells us which icon set is the real one.
+            PLIST="$(find "$EX/Payload" -maxdepth 2 -name Info.plist -type f 2>/dev/null | head -n 1)"
+            if [ -n "$PLIST" ]; then
+              PRIMARY="$(plutil -extract CFBundleIcons.CFBundlePrimaryIcon.CFBundleIconName raw -o - "$PLIST" 2>/dev/null || true)"
+              if [ -n "$PRIMARY" ]; then
+                echo "Primary icon from Info.plist: $PRIMARY"
+                echo "IPA_PRIMARY_ICON=$PRIMARY" >> "$GITHUB_ENV"
+              fi
+            fi
           else
             echo "Mode: SINGLE CATALOG -> $SAFE"
             cp "$FILE" "$STAGE/$SAFE.car"
@@ -183,11 +192,14 @@ jobs:
           w(d)
           PY
 
-          # Prints the bitmap icon set to extract (log goes to stderr).
+          # Chooses the bitmap icon set to extract (log goes to stderr).
+          # Priority: icon_set input > the app's primary icon from Info.plist (IPA only)
+          #           > exact "AppIcon" > shortest name containing "AppIcon" > first name.
           cat > "$RUNNER_TEMP/icon_sets.py" <<'PY'
-          import json, sys
+          import json, re, sys
           d = json.load(open(sys.argv[1], encoding="utf-8"))
-          pref = sys.argv[2]
+          user = sys.argv[2] if len(sys.argv) > 2 else ""
+          ipa = sys.argv[3] if len(sys.argv) > 3 else ""
           raw = d.get("traditionalBitmapIcons") or []
           names = []
           if isinstance(raw, dict):
@@ -200,8 +212,24 @@ jobs:
                       for k in ("name", "assetName", "iconName"):
                           if isinstance(x.get(k), str):
                               names.append(x[k]); break
-          print("  Bitmap icon sets in this catalog: " + (", ".join(names) or "(none parsed)"), file=sys.stderr)
-          print(pref or ("AppIcon" if (not names or "AppIcon" in names) else names[0]))
+          say = lambda m: print("  " + m, file=sys.stderr)
+          say("Bitmap icon sets in this catalog: " + (", ".join(names) or "(none parsed)"))
+          if user:
+              pick, why = user, "icon_set input"
+          elif ipa and ipa in names:
+              pick, why = ipa, "primary icon from the IPA's Info.plist"
+          elif "AppIcon" in names or not names:
+              pick, why = "AppIcon", "default name"
+          else:
+              cand = [n for n in names if re.search(r"app.?icon", n, re.I)]
+              if cand:
+                  pick, why = min(cand, key=lambda n: (len(n), n)), "shortest name containing AppIcon (a guess)"
+              else:
+                  pick, why = names[0], "first in the list (a guess)"
+          say("Using '%s' (%s)" % (pick, why))
+          if len(names) > 1 and not user:
+              say("Wrong one? Re-run with icon_set set to another name from the list above.")
+          print(pick)
           PY
 
           # Builds the .icon from the extracted renditions of ONE icon set.
@@ -214,6 +242,92 @@ jobs:
           from PIL import Image
 
           rdir, out = sys.argv[1], sys.argv[2]
+
+          # Segments a flat opaque tile (one background colour + glyph) into fill + glyph.
+          def key_out_background(path):
+              """Segment a flat, opaque tile into background colour + glyph (RGBA).
+              Returns (glyph_image, (r, g, b) in 0..1) or None when the tile is not
+              "one uniform background colour with a glyph on it" (gradients, artwork)."""
+              from collections import deque
+              im = Image.open(path).convert("RGB")
+              w, h = im.size
+              n = w * h
+              raw = im.tobytes()
+              data = list(zip(raw[0::3], raw[1::3], raw[2::3]))
+
+              b = max(2, w // 100)
+              ring = [data[y * w + x] for y in list(range(b)) + list(range(h - b, h)) for x in range(0, w, 3)]
+              ring += [data[y * w + x] for x in list(range(b)) + list(range(w - b, w)) for y in range(0, h, 3)]
+              med = tuple(sorted(c[i] for c in ring)[len(ring) // 2] for i in range(3))
+
+              def dist(p):
+                  return (((p[0] - med[0]) ** 2 + (p[1] - med[1]) ** 2 + (p[2] - med[2]) ** 2) / 3) ** 0.5 / 255
+              if sum(1 for c in ring if dist(c) < 0.04) / len(ring) < 0.97:
+                  print("  segmentation skipped: border is not one uniform colour (gradient or artwork)")
+                  return None
+
+              d = [dist(p) for p in data]
+              big = sorted(x for x in d if x > 0.10)
+              if len(big) < 0.005 * n:
+                  print("  segmentation skipped: nothing but background found")
+                  return None
+              D = max(big[int(len(big) * 0.9)], 0.2)
+
+              # background = near-background pixels reachable from the border (enclosed holes stay glyph)
+              inR = bytearray(n)
+              dq = deque()
+              for x in range(w):
+                  for i in (x, (h - 1) * w + x):
+                      if d[i] < 0.06 and not inR[i]:
+                          inR[i] = 1; dq.append(i)
+              for y in range(h):
+                  for i in (y * w, y * w + w - 1):
+                      if d[i] < 0.06 and not inR[i]:
+                          inR[i] = 1; dq.append(i)
+              while dq:
+                  i = dq.popleft(); x = i % w
+                  for j in ((i - w) if i >= w else -1, (i + w) if i + w < n else -1,
+                            (i - 1) if x > 0 else -1, (i + 1) if x < w - 1 else -1):
+                      if j >= 0 and not inR[j] and d[j] < 0.06:
+                          inR[j] = 1; dq.append(j)
+
+              # 3 px edge zone around the background: antialiased pixels get partial alpha
+              inZ = bytearray(n)
+              frontier = [i for i in range(n) if inR[i] and (
+                  (i >= w and not inR[i - w]) or (i + w < n and not inR[i + w]) or
+                  (i % w > 0 and not inR[i - 1]) or (i % w < w - 1 and not inR[i + 1]))]
+              for _ in range(3):
+                  new = []
+                  for i in frontier:
+                      x = i % w
+                      for j in ((i - w) if i >= w else -1, (i + w) if i + w < n else -1,
+                                (x > 0) and i - 1 or -1, (x < w - 1) and i + 1 or -1):
+                          if j >= 0 and not inR[j] and not inZ[j]:
+                              inZ[j] = 1; new.append(j)
+                  frontier = new
+
+              out = bytearray()
+              solid = 0
+              for i in range(n):
+                  p = data[i]
+                  if inR[i]:
+                      out += bytes((p[0], p[1], p[2], 0))
+                  elif inZ[i]:
+                      a = min(1.0, d[i] / D)
+                      if a < 0.02:
+                          out += bytes((p[0], p[1], p[2], 0))
+                      else:
+                          c = tuple(max(0, min(255, round(med[k] + (p[k] - med[k]) / a))) for k in range(3))
+                          out += bytes((c[0], c[1], c[2], round(a * 255)))
+                          solid += a > 0.5
+                  else:
+                      out += bytes((p[0], p[1], p[2], 255)); solid += 1
+              if solid / n > 0.7:
+                  print("  segmentation skipped: the glyph covers most of the tile")
+                  return None
+              glyph = Image.frombytes("RGBA", (w, h), bytes(out))
+              print("  segmented the tile: background %s, glyph covers %.0f%%" % (med, 100 * solid / n))
+              return glyph, tuple(c / 255 for c in med)
 
           def role(p):
               b = os.path.basename(p).lower()
@@ -259,8 +373,14 @@ jobs:
           os.makedirs(os.path.join(out, "Assets"), exist_ok=True)
           assets = os.path.join(out, "Assets")
 
+          # Only a flat opaque tile (no transparent glyph, no Dark glyph): segment it.
+          keyed = key_out_background(opaque[0]["path"]) if (opaque and not glyphs) else None
+
           bg = None
-          if glyphs and opaque:
+          if keyed:
+              bg = "srgb:%.6f,%.6f,%.6f,1" % keyed[1]
+              print("  background fill: %s (sampled from the tile border)" % bg)
+          elif glyphs and opaque:
               t, b = opaque[0]["rgb"], opaque[0]["bot"]
               bg = "srgb:%.6f,%.6f,%.6f,1" % t
               print("  background fill: %s (top edge of %s)" % (bg, name(opaque[0])))
@@ -284,6 +404,9 @@ jobs:
               spec = [{"value": "AppIcon-light.png"},
                       {"appearance": "dark", "value": "AppIcon-dark.png"},
                       {"appearance": "tinted", "value": "AppIcon-light.png"}]
+          elif keyed:
+              keyed[0].save(os.path.join(assets, "AppIcon.png"))
+              print("  glyph layer: AppIcon.png (the tile with its background keyed out)")
           else:
               src = (glyphs or opaque or sorted(rows, key=lambda r: -r["w"]))[0]
               shutil.copyfile(src["path"], os.path.join(assets, "AppIcon.png"))
@@ -296,7 +419,7 @@ jobs:
               layer["image-name"] = "AppIcon.png"
 
           icon = {}
-          if glyphs and bg:
+          if (glyphs or keyed) and bg:
               fill = {"solid": bg}
               icon["fill-specializations"] = [
                   {"value": fill},
@@ -351,7 +474,7 @@ jobs:
             local car="$1" output="$2" list="$3" set work rdir f flat
             ensure_fallback_tools || { echo "  Could not set up carfile / Pillow."; return 1; }
 
-            set="$(python3 "$RUNNER_TEMP/icon_sets.py" "$list" "$ICON_SET")" || return 1
+            set="$(python3 "$RUNNER_TEMP/icon_sets.py" "$list" "$ICON_SET" "${IPA_PRIMARY_ICON:-}")" || return 1
             echo "  Extracting icon set '$set'"
             work="$(mktemp -d)"
             carfile -i "$set" -o "$work/out" "$car" || {

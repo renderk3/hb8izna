@@ -1,0 +1,472 @@
+name: S1 Recompose Assets.car to Icon Composer
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: 'What to convert: a .car or .ipa (repo path or https URL), or a folder of .car files'
+        required: true
+        default: 'cars'
+        type: string
+      name:
+        description: 'Output name for a single .car/.ipa (default: the file name)'
+        required: false
+        default: ''
+        type: string
+      icon_set:
+        description: 'Only for bitmap-only apps: icon set name if it is not AppIcon (the log lists the names)'
+        required: false
+        default: ''
+        type: string
+      output_dir:
+        description: 'Output folder for the .icon bundles'
+        required: false
+        default: 'icons'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stage1-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  SOURCE: ${{ inputs.source }}
+  NAME_INPUT: ${{ inputs.name }}
+  ICON_SET: ${{ inputs.icon_set }}
+  OUTPUT_DIR: ${{ inputs.output_dir }}
+  GENERATIONS: '27 26'          # tried in order, first success wins
+  TOOLS: ~/.cache/stage1
+
+jobs:
+  recompose:
+    name: Reconstruct .car to .icon
+    runs-on: xcode-27
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode 27
+        id: xcode
+        shell: bash
+        run: |
+          set -euo pipefail
+          DEV="/Applications/Xcode.app/Contents/Developer"
+          if [ ! -d "$DEV" ]; then
+            APP="$(find /Applications -maxdepth 1 -type d -name 'Xcode_27*.app' | sort | head -n 1)"
+            [ -n "$APP" ] || { echo "::error::Xcode 27 not found"; exit 1; }
+            DEV="$APP/Contents/Developer"
+          fi
+          sudo xcode-select -s "$DEV"
+          xcodebuild -version
+          echo "ver=$(xcodebuild -version | tr -c 'A-Za-z0-9.\n' '_' | tr '\n' '-')" >> "$GITHUB_OUTPUT"
+
+      # Recompose takes minutes to build and never changes, so it is cached per Xcode version.
+      - name: Restore Recompose build
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/stage1
+          key: stage1-recompose-v1.2-${{ runner.os }}-${{ runner.arch }}-${{ steps.xcode.outputs.ver }}
+
+      - name: Build Recompose
+        shell: bash
+        run: |
+          set -euo pipefail
+          TOOLS="${TOOLS/#\~/$HOME}"
+          BIN="$TOOLS/recompose-build/recompose"
+
+          if [ ! -x "$BIN" ]; then
+            SRC="$RUNNER_TEMP/recompose-src"
+            rm -rf "$SRC"; mkdir -p "$TOOLS"
+            git clone --depth 1 --branch v1.2 https://github.com/jautry7/recompose.git "$SRC"
+            xcodebuild -project "$SRC/Recompose.xcodeproj" -target 'Recompose CLI' \
+              -configuration Release -sdk macosx \
+              CONFIGURATION_BUILD_DIR="$TOOLS/recompose-build" \
+              CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
+          else
+            echo "Using cached Recompose."
+          fi
+
+          [ -x "$BIN" ] || { echo "::error::Recompose CLI was not built"; exit 1; }
+          echo "RECOMPOSE_BIN=$BIN" >> "$GITHUB_ENV"
+
+      - name: Stage input
+        shell: bash
+        run: |
+          set -euo pipefail
+          SRC="${SOURCE%/}"
+          [ -n "$SRC" ] || { echo "::error::source is empty"; exit 1; }
+          STAGE="$RUNNER_TEMP/input"
+          rm -rf "$STAGE"; mkdir -p "$STAGE"
+
+          if [[ ! "$SRC" =~ ^https?:// ]] && [ -d "$SRC" ]; then
+            echo "Mode: BATCH ($SRC)"
+            echo "INPUT_DIR=$SRC" >> "$GITHUB_ENV"
+            echo "SINGLE_MODE=0"  >> "$GITHUB_ENV"
+            exit 0
+          fi
+
+          if [[ "$SRC" =~ ^https?:// ]]; then
+            FILE="$RUNNER_TEMP/download.bin"
+            echo "Downloading $SRC"
+            curl -fL --retry 3 -o "$FILE" "$SRC"
+            BASE="$(basename "${SRC%%\?*}")"
+          else
+            [ -f "$SRC" ] || { echo "::error::Not found in repo: $SRC"; exit 1; }
+            FILE="$SRC"
+            BASE="$(basename "$SRC")"
+          fi
+
+          STEM="${NAME_INPUT:-${BASE%.*}}"
+          SAFE="$(printf '%s' "$STEM" | sed 's/[^A-Za-z0-9._-]/_/g')"
+          [ -n "$SAFE" ] || SAFE="app"
+
+          # An .ipa is a zip; an Assets.car is not. Detect by content, not by extension.
+          if [ "$(head -c 2 "$FILE")" = "PK" ]; then
+            echo "Mode: SINGLE IPA -> $SAFE"
+            EX="$RUNNER_TEMP/ipa-extract"
+            rm -rf "$EX"; mkdir -p "$EX"
+            unzip -q -o "$FILE" 'Payload/*/Assets.car' -d "$EX" || true
+            CAR="$(find "$EX/Payload" -maxdepth 2 -name Assets.car -type f 2>/dev/null | head -n 1)"
+            [ -n "$CAR" ] || { echo "::error::No top-level Assets.car in this IPA."; exit 1; }
+            cp "$CAR" "$STAGE/$SAFE.car"
+          else
+            echo "Mode: SINGLE CATALOG -> $SAFE"
+            cp "$FILE" "$STAGE/$SAFE.car"
+          fi
+
+          echo "INPUT_DIR=$STAGE" >> "$GITHUB_ENV"
+          echo "SINGLE_MODE=1"    >> "$GITHUB_ENV"
+
+      - name: Reconstruct .icon bundles
+        shell: bash
+        run: |
+          set -uo pipefail
+
+          TOOLS="${TOOLS/#\~/$HOME}"
+          export PATH="$TOOLS/bin:$PATH"
+          INPUT_DIR="${INPUT_DIR%/}"
+          OUTPUT_DIR="${OUTPUT_DIR%/}"; OUTPUT_DIR="${OUTPUT_DIR#./}"
+          case "$OUTPUT_DIR" in
+            ""|"."|".."|/*|.git|.git/*) echo "::error::Unsafe output folder: '$OUTPUT_DIR'"; exit 1;;
+          esac
+          mkdir -p "$OUTPUT_DIR"
+
+          # Batch mode starts clean; single mode never touches other icons.
+          if [ "${SINGLE_MODE:-0}" != "1" ]; then
+            find "$OUTPUT_DIR" -maxdepth 1 -type d -name '*.icon' -prune -exec rm -rf {} +
+          fi
+
+          # ---------------------------------------------------------------
+          # Helper scripts (only used by the bitmap fallback, written once)
+          # ---------------------------------------------------------------
+
+          # Prints stack names found in `recompose list --json`.
+          cat > "$RUNNER_TEMP/stacks.py" <<'PY'
+          import json, sys
+          d = json.load(open(sys.argv[1], encoding="utf-8"))
+          seen = set()
+          def w(x):
+              if isinstance(x, dict):
+                  n = x.get("name")
+                  if isinstance(n, str) and "minimumGeneration" in x and n not in seen:
+                      seen.add(n)
+                      print(n)
+                  for v in x.values():
+                      w(v)
+              elif isinstance(x, list):
+                  for v in x:
+                      w(v)
+          w(d)
+          PY
+
+          # Prints the bitmap icon set to extract (log goes to stderr).
+          cat > "$RUNNER_TEMP/icon_sets.py" <<'PY'
+          import json, sys
+          d = json.load(open(sys.argv[1], encoding="utf-8"))
+          pref = sys.argv[2]
+          raw = d.get("traditionalBitmapIcons") or []
+          names = []
+          if isinstance(raw, dict):
+              names = [k for k in raw if isinstance(k, str)]
+          else:
+              for x in raw:
+                  if isinstance(x, str):
+                      names.append(x)
+                  elif isinstance(x, dict):
+                      for k in ("name", "assetName", "iconName"):
+                          if isinstance(x.get(k), str):
+                              names.append(x[k]); break
+          print("  Bitmap icon sets in this catalog: " + (", ".join(names) or "(none parsed)"), file=sys.stderr)
+          print(pref or ("AppIcon" if (not names or "AppIcon" in names) else names[0]))
+          PY
+
+          # Builds the .icon from the extracted renditions of ONE icon set.
+          #   Any    = opaque tile (Light)     -> background color + Light glyph colors
+          #   Dark   = glyph on transparent    -> Dark glyph
+          #   Tinted = grayscale, never used as a color source
+          # Light glyph = Any's pixels inside the Dark glyph's shape.
+          cat > "$RUNNER_TEMP/build_icon.py" <<'PY'
+          import json, os, shutil, sys
+          from PIL import Image
+
+          rdir, out = sys.argv[1], sys.argv[2]
+
+          def role(p):
+              b = os.path.basename(p).lower()
+              return "tinted" if "tint" in b else "dark" if "dark" in b else "any"
+
+          rows = []
+          for fn in sorted(os.listdir(rdir)):
+              if not fn.lower().endswith(".png"):
+                  continue
+              p = os.path.join(rdir, fn)
+              try:
+                  im = Image.open(p).convert("RGBA")
+              except Exception as e:
+                  print("  skip %s (%s)" % (fn, e)); continue
+              w, h = im.size
+              px = im.load()
+              def samp(y):
+                  r, g, b, a = px[w // 2, y]
+                  return (r / 255, g / 255, b / 255), a / 255
+              (top_rgb, top_a) = samp(max(1, h // 50))
+              (bot_rgb, _) = samp(h - 1 - max(1, h // 50))
+              tf = sum(im.getchannel("A").histogram()[:13]) / (w * h)
+              rows.append(dict(path=p, w=w, h=h, rgb=top_rgb, bot=bot_rgb, a=top_a, tf=tf, role=role(p)))
+
+          if not rows:
+              sys.exit("no readable PNG renditions")
+
+          with open(os.path.join(rdir, "inventory.txt"), "w") as f:
+              for r in rows:
+                  f.write("%s|%d|%d|%s|%s|%s|%s|%s\n" % (r["path"], r["w"], r["h"], *r["rgb"], r["a"], r["tf"]))
+          print("  Inventory (file | size | top-edge rgb | transparent%):")
+          for r in rows:
+              print("    %-34s %dx%d  rgb(%.2f,%.2f,%.2f)  %3.0f%%  [%s]" % (
+                  os.path.basename(r["path"]), r["w"], r["h"], *r["rgb"], r["tf"] * 100, r["role"]))
+
+          name = lambda r: os.path.basename(r["path"])
+          opaque = sorted([r for r in rows if r["role"] == "any" and r["tf"] < 0.01 and r["a"] > 0.99],
+                          key=lambda r: ("any" not in name(r).lower(), -r["w"]))
+          glyphs = sorted([r for r in rows if r["role"] != "tinted" and r["tf"] >= 0.05],
+                          key=lambda r: (r["w"], r["tf"]), reverse=True)
+          dark = next((r for r in glyphs if r["role"] == "dark"), None)
+
+          os.makedirs(os.path.join(out, "Assets"), exist_ok=True)
+          assets = os.path.join(out, "Assets")
+
+          bg = None
+          if glyphs and opaque:
+              t, b = opaque[0]["rgb"], opaque[0]["bot"]
+              bg = "srgb:%.6f,%.6f,%.6f,1" % t
+              print("  background fill: %s (top edge of %s)" % (bg, name(opaque[0])))
+              if max(abs(x - y) for x, y in zip(t, b)) > 0.03:
+                  print("  note: the tile top and bottom colors differ, so it has a gradient that a flat fill drops")
+          else:
+              print("  background fill: none sampled (Icon Composer default fill)")
+
+          spec = None
+          if dark and opaque:
+              d = Image.open(dark["path"]).convert("RGBA")
+              a = Image.open(opaque[0]["path"]).convert("RGBA")
+              if a.size != d.size:
+                  print("  note: Any is %s, Dark is %s; resizing Any" % (a.size, d.size))
+                  a = a.resize(d.size, Image.LANCZOS)
+              light = Image.merge("RGBA", (*a.split()[:3], d.getchannel("A")))
+              light.save(os.path.join(assets, "AppIcon-light.png"))
+              shutil.copyfile(dark["path"], os.path.join(assets, "AppIcon-dark.png"))
+              print("  light glyph: built AppIcon-light.png (Any colors inside the Dark glyph shape)")
+              print("  dark glyph:  %s" % name(dark))
+              spec = [{"value": "AppIcon-light.png"},
+                      {"appearance": "dark", "value": "AppIcon-dark.png"},
+                      {"appearance": "tinted", "value": "AppIcon-light.png"}]
+          else:
+              src = (glyphs or opaque or sorted(rows, key=lambda r: -r["w"]))[0]
+              shutil.copyfile(src["path"], os.path.join(assets, "AppIcon.png"))
+              print("  single layer: %s" % name(src))
+
+          layer = {"blend-mode": "normal", "glass": True, "name": "AppIcon", "opacity": 1}
+          if spec:
+              layer["image-name-specializations"] = spec
+          else:
+              layer["image-name"] = "AppIcon.png"
+
+          icon = {}
+          if glyphs and bg:
+              fill = {"solid": bg}
+              icon["fill-specializations"] = [
+                  {"value": fill},
+                  {"appearance": "dark", "value": "system-dark"},
+                  {"appearance": "tinted", "value": fill},
+              ]
+          icon["groups"] = [{
+              "layers": [layer],
+              "lighting": "combined",
+              "name": "Group",
+              "opacity": 1,
+              "shadow": {"kind": "neutral", "opacity": 0.5},
+              "specular": True,
+              "translucency": {"enabled": False, "value": 0},
+          }]
+          icon["supported-platforms"] = {"squares": "shared"}
+          with open(os.path.join(out, "icon.json"), "w", encoding="utf-8") as f:
+              json.dump(icon, f, indent=2)
+              f.write("\n")
+          PY
+
+          # Installed only when a bitmap-only catalog actually needs them.
+          ensure_fallback_tools() {
+            if ! command -v carfile >/dev/null 2>&1; then
+              command -v go >/dev/null 2>&1 || brew install go || return 1
+              mkdir -p "$TOOLS/bin"
+              GOBIN="$TOOLS/bin" go install github.com/devcxm/carfile-go/cmd/carfile@latest || return 1
+            fi
+            python3 -c 'import PIL' 2>/dev/null \
+              || python3 -m pip install -q pillow 2>/dev/null \
+              || python3 -m pip install -q --break-system-packages pillow || return 1
+          }
+
+          # usage: try_generations <car> <output> [asset-name]
+          try_generations() {
+            local car="$1" output="$2" asset="${3:-}" gen
+            for gen in $GENERATIONS; do
+              rm -rf "$output"
+              if [ -n "$asset" ]; then
+                echo "  -> --asset '$asset' --generation $gen"
+                "$RECOMPOSE_BIN" "$car" --asset "$asset" --generation "$gen" --output "$output" && return 0
+              else
+                echo "  -> automatic stack, --generation $gen"
+                "$RECOMPOSE_BIN" "$car" --generation "$gen" --output "$output" && return 0
+              fi
+            done
+            return 1
+          }
+
+          # usage: make_bitmap_icon <car> <output> <recompose-list.json>
+          make_bitmap_icon() {
+            local car="$1" output="$2" list="$3" set work rdir f flat
+            ensure_fallback_tools || { echo "  Could not set up carfile / Pillow."; return 1; }
+
+            set="$(python3 "$RUNNER_TEMP/icon_sets.py" "$list" "$ICON_SET")" || return 1
+            echo "  Extracting icon set '$set'"
+            work="$(mktemp -d)"
+            carfile -i "$set" -o "$work/out" "$car" || {
+              echo "  carfile failed for '$set'. Re-run with icon_set set to one of the names listed above."
+              return 1
+            }
+
+            # Keep every extracted rendition (flat names): this is what the S3 probe reads.
+            rdir="$OUTPUT_DIR/_renditions/$(basename "$output" .icon)"
+            rm -rf "$rdir"; mkdir -p "$rdir"
+            while IFS= read -r -d '' f; do
+              flat="$(printf '%s' "${f#"$work"/out/}" | sed 's#/#__#g')"
+              cp "$f" "$rdir/$flat"
+            done < <(find "$work/out" -type f -name '*.png' -print0)
+
+            if ! ls "$rdir"/*.png >/dev/null 2>&1; then
+              echo "  No PNG renditions were extracted. carfile produced:"
+              find "$work/out" -type f | head -n 30
+              return 1
+            fi
+
+            rm -rf "$output"; mkdir -p "$output"
+            python3 "$RUNNER_TEMP/build_icon.py" "$rdir" "$output" || {
+              echo "  Could not build the .icon from the renditions."
+              return 1
+            }
+          }
+
+          # ---------------------------------------------------------------
+          # Main loop
+          # ---------------------------------------------------------------
+          success=0; skipped=0; failed=0; fallback=0
+
+          while IFS= read -r -d '' car; do
+            safe="$(basename "$car" .car | sed 's/[^A-Za-z0-9._-]/_/g')"
+            output="$OUTPUT_DIR/${safe}.icon"
+
+            echo
+            echo "============================================================"
+            echo "PROCESSING: $car"
+            echo "============================================================"
+
+            # Recompose picks the IconImageStack automatically when there is one compatible stack.
+            if try_generations "$car" "$output"; then
+              echo "SUCCESS: $car"; success=$((success + 1)); continue
+            fi
+
+            echo "Automatic reconstruction failed; listing stacks..."
+            list="$RUNNER_TEMP/recompose-list.json"; rm -f "$list"
+            if ! "$RECOMPOSE_BIN" list "$car" --json > "$list"; then
+              echo "SKIPPED: Recompose could not list this catalog."
+              skipped=$((skipped + 1)); continue
+            fi
+            echo "---- recompose list ----"; cat "$list"; echo; echo "------------------------"
+
+            stacks="$(python3 "$RUNNER_TEMP/stacks.py" "$list" 2>&1 || true)"
+
+            if [ -z "$stacks" ] \
+               && python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("traditionalBitmapIcons") else 1)' "$list"; then
+              echo "No layered stack, but a bitmap icon set exists. Building from bitmaps."
+              if make_bitmap_icon "$car" "$output" "$list"; then
+                echo "SUCCESS (bitmap fallback): $car"
+                success=$((success + 1)); fallback=$((fallback + 1))
+              else
+                echo "FAILED (bitmap fallback): $car"; failed=$((failed + 1))
+              fi
+              continue
+            fi
+
+            if [ -z "$stacks" ]; then
+              echo "SKIPPED: no stack entries (name + minimumGeneration) in the list output above."
+              skipped=$((skipped + 1)); continue
+            fi
+
+            stack_count="$(printf '%s\n' "$stacks" | sed '/^$/d' | wc -l | tr -d ' ')"
+            while IFS= read -r stack; do
+              [ -n "$stack" ] || continue
+              stack_output="$output"
+              if [ "$stack_count" -gt 1 ]; then
+                stack_output="$OUTPUT_DIR/${safe}__$(printf '%s' "$stack" | sed 's/[^A-Za-z0-9._-]/_/g').icon"
+              fi
+              if try_generations "$car" "$stack_output" "$stack"; then
+                echo "SUCCESS: $car / $stack"; success=$((success + 1))
+              else
+                echo "FAILED: $car / $stack"; failed=$((failed + 1))
+              fi
+            done <<< "$stacks"
+          done < <(find "$INPUT_DIR" -type f -name '*.car' -print0 | sort -z)
+
+          # Verify every bundle is complete.
+          bad=0
+          while IFS= read -r -d '' icon; do
+            [ -f "$icon/icon.json" ] && [ -d "$icon/Assets" ] || { echo "INCOMPLETE bundle: $icon"; bad=1; }
+          done < <(find "$OUTPUT_DIR" -maxdepth 1 -type d -name '*.icon' -print0)
+
+          echo
+          echo "============================================================"
+          echo "STAGE 1 SUMMARY"
+          echo "  Successful: $success (bitmap fallback: $fallback)"
+          echo "  Skipped:    $skipped"
+          echo "  Failed:     $failed"
+          echo "============================================================"
+
+          [ "$success" -gt 0 ] || { echo "No .icon bundles were generated."; exit 1; }
+          [ "$bad" -eq 0 ] || exit 1
+
+      - name: Commit generated icons
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="${OUTPUT_DIR%/}"; OUT="${OUT#./}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$OUT/"
+          if git diff --cached --quiet; then echo "No icon changes to commit."; exit 0; fi
+          git commit -m "Stage 1: reconstruct Icon Composer icons"
+          git pull --rebase --autostash
+          git push

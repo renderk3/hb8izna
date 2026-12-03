@@ -1,0 +1,3 @@
+/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.OMhwqfMn4d/out/AppIcon/AppIcon-Dark.png|1024|1024|0.0|0.0|0.0|0.0|0.5910530090332031
+/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.OMhwqfMn4d/out/AppIcon/AppIcon-Tinted.png|1024|1024|0.0|0.0|0.0|1.0|0.0
+/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.OMhwqfMn4d/out/AppIcon/AppIcon-Any.png|1024|1024|1.0|1.0|1.0|1.0|0.0

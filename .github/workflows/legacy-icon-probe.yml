@@ -168,10 +168,15 @@ jobs:
           import json, subprocess
           d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "-j", "devices", "available"]))
           best = None
+          import re
           for rt in sorted(d["devices"]):
-              if "iOS" not in rt: continue
+              # plain "iOS-27-2" runtimes only; skip variants like "iOS-27-2-iPhone19-4"
+              if not re.search(r"iOS-\d+-\d+$", rt): continue
               for x in d["devices"][rt]:
-                  if x["name"].startswith("iPhone"): best = (x["udid"], rt)
+                  n = x["name"]
+                  # single-screen iPhones only (the "iPhone Duo" has two displays)
+                  if n.startswith("iPhone") and not re.search(r"Duo|Fold|Flip", n):
+                      best = (x["udid"], rt)
           print(*best)
           PY
           )
@@ -220,7 +225,9 @@ jobs:
           for MODE in light dark; do
             xcrun simctl ui "$UDID" appearance "$MODE"
             sleep 4
-            xcrun simctl io "$UDID" screenshot "$RES/home-$MODE.png"
+            # Some simulators have two displays and make you choose one.
+            xcrun simctl io "$UDID" screenshot "$RES/home-$MODE.png" \
+              || xcrun simctl io "$UDID" screenshot --display=1 "$RES/home-$MODE.png"
           done
           xcrun simctl shutdown "$UDID" || true
 

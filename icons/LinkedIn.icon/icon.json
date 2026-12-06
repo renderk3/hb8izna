@@ -1,4 +1,21 @@
 {
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "srgb:0.039216,0.400000,0.760784,1"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": "system-dark"
+    },
+    {
+      "appearance": "tinted",
+      "value": {
+        "solid": "srgb:0.039216,0.400000,0.760784,1"
+      }
+    }
+  ],
   "groups": [
     {
       "layers": [

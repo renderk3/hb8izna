@@ -23,6 +23,15 @@ on:
         required: false
         default: 'icons'
         type: string
+      runner:
+        description: 'Runner: xcode-27 (Xcode 27), macos-26 (Xcode 26) or xcode-27-xlarge (larger, always billed)'
+        required: false
+        default: 'xcode-27'
+        type: choice
+        options:
+          - xcode-27
+          - macos-26
+          - xcode-27-xlarge
 
 permissions:
   contents: write
@@ -42,21 +51,23 @@ env:
 jobs:
   recompose:
     name: Reconstruct .car to .icon
-    runs-on: xcode-27
+    runs-on: ${{ inputs.runner || 'xcode-27' }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Select Xcode 27
+      - name: Select Xcode
         id: xcode
         shell: bash
         run: |
           set -euo pipefail
+          ls -d /Applications/Xcode*.app || true
           DEV="/Applications/Xcode.app/Contents/Developer"
           if [ ! -d "$DEV" ]; then
             APP="$(find /Applications -maxdepth 1 -type d -name 'Xcode_27*.app' | sort | head -n 1)"
-            [ -n "$APP" ] || { echo "::error::Xcode 27 not found"; exit 1; }
+            [ -n "$APP" ] || APP="$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -n 1)"
+            [ -n "$APP" ] || { echo "::error::No Xcode found"; exit 1; }
             DEV="$APP/Contents/Developer"
           fi
           sudo xcode-select -s "$DEV"
@@ -262,12 +273,14 @@ jobs:
 
           rdir, out = sys.argv[1], sys.argv[2]
 
-          # Segments a flat opaque tile (one background colour + glyph) into fill + glyph.
+          # Segments a flat opaque tile (one background colour + glyph) into fill + glyph(s).
+          # Returns a dict, or None when the tile is not "uniform background + glyph" (gradients, artwork).
+          #   glyph : background keyed out, holes enclosed by the glyph kept (used when nothing is swapped)
+          #   swap  : Dark swaps colours (two-colour icon on a coloured background): the glyph shape is
+          #           recoloured with the background colour and every background-coloured hole is cut out.
+          #           cut = light glyph with holes cut, dark = the recoloured silhouette.
           def key_out_background(path):
-              """Segment a flat, opaque tile into background colour + glyph (RGBA).
-              Returns (glyph_image, (r, g, b) in 0..1) or None when the tile is not
-              "one uniform background colour with a glyph on it" (gradients, artwork)."""
-              from collections import deque
+              from collections import Counter, deque
               im = Image.open(path).convert("RGB")
               w, h = im.size
               n = w * h
@@ -279,8 +292,8 @@ jobs:
               ring += [data[y * w + x] for x in list(range(b)) + list(range(w - b, w)) for y in range(0, h, 3)]
               med = tuple(sorted(c[i] for c in ring)[len(ring) // 2] for i in range(3))
 
-              def dist(p):
-                  return (((p[0] - med[0]) ** 2 + (p[1] - med[1]) ** 2 + (p[2] - med[2]) ** 2) / 3) ** 0.5 / 255
+              def dist(p, q=med):
+                  return (((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2) / 3) ** 0.5 / 255
               if sum(1 for c in ring if dist(c) < 0.04) / len(ring) < 0.97:
                   print("  segmentation skipped: border is not one uniform colour (gradient or artwork)")
                   return None
@@ -291,6 +304,28 @@ jobs:
                   print("  segmentation skipped: nothing but background found")
                   return None
               D = max(big[int(len(big) * 0.9)], 0.2)
+
+              # --- palette: is the glyph a single colour? what kind of background is it on?
+              solid_px = [data[i] for i in range(n) if d[i] >= max(0.06, 0.6 * D)]
+              top = Counter((p[0] >> 4, p[1] >> 4, p[2] >> 4) for p in solid_px).most_common(1)[0][0]
+              members = [p for p in solid_px if (p[0] >> 4, p[1] >> 4, p[2] >> 4) == top]
+              G = tuple(sum(p[k] for p in members) / len(members) for k in range(3))
+              two_color = sum(1 for p in solid_px if dist(p, G) < 0.10) / len(solid_px) >= 0.92
+              r, g, bl = (c / 255 for c in med)
+              mx, mn = max(r, g, bl), min(r, g, bl)
+              if mn >= 0.90:
+                  kind = "white"
+              elif mx <= 0.15:
+                  kind = "black"
+              elif mx > 0 and (mx - mn) / mx >= 0.25:
+                  kind = "colored"
+              else:
+                  kind = "neutral"
+              swap = two_color and kind == "colored"
+              print("  palette: %s on a %s background (%s) -> Dark %s" % (
+                  "two colours" if two_color else "more than two colours", kind, med,
+                  "swaps colours: glyph takes the background colour, holes are cut out" if swap
+                  else "keeps the glyph colours"))
 
               # background = near-background pixels reachable from the border (enclosed holes stay glyph)
               inR = bytearray(n)
@@ -325,6 +360,9 @@ jobs:
                               inZ[j] = 1; new.append(j)
                   frontier = new
 
+              def unmix(p, a):
+                  return tuple(max(0, min(255, round(med[k] + (p[k] - med[k]) / a))) for k in range(3))
+
               out = bytearray()
               solid = 0
               for i in range(n):
@@ -336,7 +374,7 @@ jobs:
                       if a < 0.02:
                           out += bytes((p[0], p[1], p[2], 0))
                       else:
-                          c = tuple(max(0, min(255, round(med[k] + (p[k] - med[k]) / a))) for k in range(3))
+                          c = unmix(p, a)
                           out += bytes((c[0], c[1], c[2], round(a * 255)))
                           solid += a > 0.5
                   else:
@@ -344,9 +382,26 @@ jobs:
               if solid / n > 0.7:
                   print("  segmentation skipped: the glyph covers most of the tile")
                   return None
-              glyph = Image.frombytes("RGBA", (w, h), bytes(out))
+              res = dict(glyph=Image.frombytes("RGBA", (w, h), bytes(out)),
+                         bg=tuple(c / 255 for c in med), swap=swap, cut=None, dark=None)
+
+              if swap:
+                  # plain chroma key everywhere: every background-coloured pixel, holes included, goes transparent
+                  cut = bytearray()
+                  for i in range(n):
+                      p = data[i]
+                      if d[i] < 0.03:
+                          cut += bytes((p[0], p[1], p[2], 0))
+                      else:
+                          a = min(1.0, d[i] / D)
+                          c = unmix(p, a)
+                          cut += bytes((c[0], c[1], c[2], round(a * 255)))
+                  res["cut"] = Image.frombytes("RGBA", (w, h), bytes(cut))
+                  dark = Image.new("RGBA", (w, h), med + (0,))
+                  dark.putalpha(res["cut"].getchannel("A"))
+                  res["dark"] = dark
               print("  segmented the tile: background %s, glyph covers %.0f%%" % (med, 100 * solid / n))
-              return glyph, tuple(c / 255 for c in med)
+              return res
 
           def role(p):
               b = os.path.basename(p).lower()
@@ -397,7 +452,7 @@ jobs:
 
           bg = None
           if keyed:
-              bg = "srgb:%.6f,%.6f,%.6f,1" % keyed[1]
+              bg = "srgb:%.6f,%.6f,%.6f,1" % keyed["bg"]
               print("  background fill: %s (sampled from the tile border)" % bg)
           elif glyphs and opaque:
               t, b = opaque[0]["rgb"], opaque[0]["bot"]
@@ -423,8 +478,16 @@ jobs:
               spec = [{"value": "AppIcon-light.png"},
                       {"appearance": "dark", "value": "AppIcon-dark.png"},
                       {"appearance": "tinted", "value": "AppIcon-light.png"}]
+          elif keyed and keyed["swap"]:
+              keyed["cut"].save(os.path.join(assets, "AppIcon-light.png"))
+              keyed["dark"].save(os.path.join(assets, "AppIcon-dark.png"))
+              print("  light glyph: AppIcon-light.png (background and holes keyed out)")
+              print("  dark glyph:  AppIcon-dark.png (same shape, filled with the background colour)")
+              spec = [{"value": "AppIcon-light.png"},
+                      {"appearance": "dark", "value": "AppIcon-dark.png"},
+                      {"appearance": "tinted", "value": "AppIcon-light.png"}]
           elif keyed:
-              keyed[0].save(os.path.join(assets, "AppIcon.png"))
+              keyed["glyph"].save(os.path.join(assets, "AppIcon.png"))
               print("  glyph layer: AppIcon.png (the tile with its background keyed out)")
           else:
               src = (glyphs or opaque or sorted(rows, key=lambda r: -r["w"]))[0]

@@ -1,0 +1,18 @@
+name: Fix filenames
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: |
+          git ls-files -z -- '*\**' | while IFS= read -r -d '' f; do
+            git mv "$f" "${f//\*/x}"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Replace * with x in filenames"
+          git push

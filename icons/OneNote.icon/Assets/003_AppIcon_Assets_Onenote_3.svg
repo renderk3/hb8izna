@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Generator: Apple Native CoreSVG 362-->
+<!DOCTYPE svg
+PUBLIC "-//W3C//DTD SVG 1.1//EN"
+       "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024">
+ <defs>
+  <linearGradient id="paint0_linear_947_10044" x1="872.689" y1="293.713" x2="230.64" y2="293.713" gradientUnits="userSpaceOnUse">
+   <stop offset="0.807408" stop-color="#de66ff" stop-opacity="1"/>
+   <stop offset="1" stop-color="#fcb1ff" stop-opacity="1"/>
+  </linearGradient>
+  <radialGradient id="paint1_radial_947_10044" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(889.727 89.4241) rotate(120.45) scale(610.012 1052.2)">
+   <stop offset="0" stop-color="#ffc7a3" stop-opacity="1"/>
+   <stop offset="0.830508" stop-color="#de67fd" stop-opacity="0"/>
+  </radialGradient>
+ </defs>
+ <path d="M230.629 256.037C230.629 185.276 288.003 127.912 358.765 127.912C499.754 127.912 633.812 127.912 777.06 127.912C814.846 127.912 845.492 158.544 845.492 196.331V315.743C845.492 353.53 814.86 384.162 777.074 384.162H708.911C671.125 384.162 640.493 414.794 640.493 452.581V571.993C640.493 609.78 609.86 640.412 572.074 640.412H358.629C287.888 640.412 230.56 697.796 230.629 768.537V768.537V256.037Z" fill="url(#paint0_linear_947_10044)"/>
+ <path d="M230.629 256.037C230.629 185.276 288.003 127.912 358.765 127.912C499.754 127.912 633.812 127.912 777.06 127.912C814.846 127.912 845.492 158.544 845.492 196.331V315.743C845.492 353.53 814.86 384.162 777.074 384.162H708.911C671.125 384.162 640.493 414.794 640.493 452.581V571.993C640.493 609.78 609.86 640.412 572.074 640.412H358.629C287.888 640.412 230.56 697.796 230.629 768.537V768.537V256.037Z" fill="url(#paint1_radial_947_10044)"/>
+</svg>

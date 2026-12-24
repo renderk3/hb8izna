@@ -1,0 +1,3 @@
+icons/_renditions/Pinterest/AppIcon__pinterest-logo-dark-1024x1024.png|1024|1024|0.0|0.0|0.0|0.0|0.47008705139160156
+icons/_renditions/Pinterest/AppIcon__pinterest-logo-light-1024x1024.png|1024|1024|1.0|1.0|1.0|1.0|0.0
+icons/_renditions/Pinterest/AppIcon__pinterest-logo-tinted-1024x1024.png|1024|1024|0.0|0.0|0.0|1.0|0.0

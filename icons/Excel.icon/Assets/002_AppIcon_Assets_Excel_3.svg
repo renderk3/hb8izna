@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Generator: Apple Native CoreSVG 362-->
+<!DOCTYPE svg
+PUBLIC "-//W3C//DTD SVG 1.1//EN"
+       "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024">
+ <defs>
+  <linearGradient id="paint0_linear_935_1708" x1="244.658" y1="439.384" x2="599.807" y2="131.358" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#66d052" stop-opacity="1"/>
+   <stop offset="1" stop-color="#85e972" stop-opacity="1"/>
+  </linearGradient>
+  <radialGradient id="paint1_radial_935_1708" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(601.037 291.483) rotate(-180) scale(192.59 407.736)">
+   <stop offset="0.292495" stop-color="#4eb43b" stop-opacity="1"/>
+   <stop offset="1" stop-color="#72cc61" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="paint2_linear_935_1708" x1="403.782" y1="307.048" x2="230.5" y2="307.048" gradientUnits="userSpaceOnUse">
+   <stop offset="0.183694" stop-color="#c0e075" stop-opacity="0"/>
+   <stop offset="1" stop-color="#d1eb95" stop-opacity="1"/>
+  </linearGradient>
+ </defs>
+ <path d="M230.5 255.963C230.5 185.201 287.864 127.838 358.625 127.838H597.875V384.088H358.625C287.864 384.088 230.5 441.451 230.5 512.213V512.213V255.963Z" fill="url(#paint0_linear_935_1708)"/>
+ <path d="M230.5 255.963C230.5 185.201 287.864 127.838 358.625 127.838H597.875V384.088H358.625C287.864 384.088 230.5 441.451 230.5 512.213V512.213V255.963Z" fill="url(#paint1_radial_935_1708)"/>
+ <path d="M230.5 255.963C230.5 185.201 287.864 127.838 358.625 127.838H597.875V384.088H358.625C287.864 384.088 230.5 441.451 230.5 512.213V512.213V255.963Z" fill="url(#paint2_linear_935_1708)"/>
+</svg>

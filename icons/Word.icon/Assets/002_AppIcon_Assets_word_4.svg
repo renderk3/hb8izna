@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Generator: Apple Native CoreSVG 362-->
+<!DOCTYPE svg
+PUBLIC "-//W3C//DTD SVG 1.1//EN"
+       "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024">
+ <defs>
+  <linearGradient id="paint0_linear_924_12887" x1="230.908" y1="544.225" x2="701.889" y2="544.225" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#66c0ff" stop-opacity="1"/>
+   <stop offset="0.25606" stop-color="#0094f0" stop-opacity="1"/>
+  </linearGradient>
+  <radialGradient id="paint1_radial_924_12887" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(845.908 334.508) rotate(133.697) scale(600.315 1478.83)">
+   <stop offset="0.140259" stop-color="#d471ff" stop-opacity="1"/>
+   <stop offset="0.830508" stop-color="#509df5" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="paint2_radial_924_12887" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(755.935 630.499) rotate(90) scale(379.606 2083.76)">
+   <stop offset="0.283333" stop-color="#4f006f" stop-opacity="0"/>
+   <stop offset="1" stop-color="#4f006f" stop-opacity="1"/>
+  </radialGradient>
+ </defs>
+ <path d="M845.908 572.079C845.908 609.818 815.314 640.412 777.575 640.412H359.033C288.272 640.412 230.908 697.776 230.908 768.537V510.475C230.908 439.713 288.272 382.35 359.033 382.35H777.575C813.258 382.349 842.552 354.999 845.639 320.118L845.908 319.912V572.079Z" fill="url(#paint0_linear_924_12887)"/>
+ <path d="M845.908 572.079C845.908 609.818 815.314 640.412 777.575 640.412H359.033C288.272 640.412 230.908 697.776 230.908 768.537V510.475C230.908 439.713 288.272 382.35 359.033 382.35H777.575C813.258 382.349 842.552 354.999 845.639 320.118L845.908 319.912V572.079Z" fill="url(#paint1_radial_924_12887)" fill-opacity="0.6"/>
+ <path d="M845.908 572.079C845.908 609.818 815.314 640.412 777.575 640.412H359.033C288.272 640.412 230.908 697.776 230.908 768.537V510.475C230.908 439.713 288.272 382.35 359.033 382.35H777.575C813.258 382.349 842.552 354.999 845.639 320.118L845.908 319.912V572.079Z" fill="url(#paint2_radial_924_12887)" fill-opacity="0.1"/>
+</svg>

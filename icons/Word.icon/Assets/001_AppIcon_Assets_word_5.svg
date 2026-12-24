@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Generator: Apple Native CoreSVG 362-->
+<!DOCTYPE svg
+PUBLIC "-//W3C//DTD SVG 1.1//EN"
+       "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1025 1024">
+ <defs>
+  <radialGradient id="paint0_radial_924_12756" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(828.572 896.648) scale(975.254 446.823)">
+   <stop offset="0.180414" stop-color="#1657f4" stop-opacity="1"/>
+   <stop offset="0.574542" stop-color="#0036c4" stop-opacity="1"/>
+  </radialGradient>
+  <clipPath id="clip0_924_12756">
+   <rect fill="white" height="820" transform="translate(128.867 102.287)" width="820" x="0" y="0"/>
+  </clipPath>
+ </defs>
+ <g clip-path="url(#clip0_924_12756)">
+  <path d="M846.5 828.329C846.5 866.068 815.906 896.662 778.166 896.662H359.625C288.864 896.662 231.5 839.299 231.5 768.538V767.131C231.5 747.769 231.5 716.5 231.5 703.5C231.5 647 293.797 599.95 359.625 599.95H778.166C815.611 599.95 846.021 569.833 846.494 532.5L846.5 531.617V828.329Z" fill="url(#paint0_radial_924_12756)"/>
+ </g>
+</svg>

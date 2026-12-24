@@ -1,0 +1,3 @@
+icons/_renditions/Zoom/AppIcon__1024.png|1024|1024|0.0|0.4588235294117647|0.9490196078431372|1.0|0.0
+icons/_renditions/Zoom/AppIcon__dark 1024.png|1024|1024|0.0|0.0|0.0|0.0|0.9457845687866211
+icons/_renditions/Zoom/AppIcon__tinted 1024.png|1024|1024|0.0|0.0|0.0|1.0|0.0

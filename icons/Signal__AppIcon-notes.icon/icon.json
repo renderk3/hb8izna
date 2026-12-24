@@ -1,0 +1,180 @@
+{
+  "features" : [
+    "refractivity",
+    "specular-location"
+  ],
+  "fill-specializations" : [
+    {
+      "value" : {
+        "solid" : "srgb:1,0.855000019,0.375999987,1"
+      }
+    },
+    {
+      "appearance" : "dark",
+      "value" : "system-dark"
+    },
+    {
+      "appearance" : "tinted",
+      "value" : {
+        "solid" : "srgb:1,0.855000019,0.375999987,1"
+      }
+    }
+  ],
+  "groups" : [
+    {
+      "blend-mode" : "normal",
+      "layers" : [
+        {
+          "blend-mode" : "normal",
+          "fill-specializations" : [
+            {
+              "value" : "none"
+            },
+            {
+              "appearance" : "tinted",
+              "value" : {
+                "solid" : "gray:0.204999998,1"
+              }
+            }
+          ],
+          "glass" : false,
+          "image-name" : "004_AppIcon-notes_Assets_notes-squiggle.svg",
+          "name" : "notes-squiggle",
+          "opacity" : 1
+        },
+        {
+          "blend-mode" : "normal",
+          "fill-specializations" : [
+            {
+              "value" : "none"
+            },
+            {
+              "appearance" : "tinted",
+              "value" : {
+                "linear-gradient" : [
+                  "gray:0.797999978,1",
+                  "gray:0.648999989,1"
+                ],
+                "orientation" : {
+                  "start" : {
+                    "x" : 0.5,
+                    "y" : 0
+                  },
+                  "stop" : {
+                    "x" : 0.5,
+                    "y" : 1
+                  }
+                }
+              }
+            }
+          ],
+          "glass" : true,
+          "image-name" : "003_AppIcon-notes_Assets_notes-top.svg",
+          "name" : "notes-top",
+          "opacity" : 1
+        },
+        {
+          "blend-mode" : "normal",
+          "fill-specializations" : [
+            {
+              "value" : {
+                "solid" : "srgb:1,1,1,1"
+              }
+            },
+            {
+              "appearance" : "dark",
+              "value" : {
+                "solid" : "srgb:0.933000028,0.838999987,0.451000005,1"
+              }
+            },
+            {
+              "appearance" : "tinted",
+              "value" : {
+                "solid" : "gray:0.94599998,1"
+              }
+            }
+          ],
+          "glass" : true,
+          "image-name" : "001_AppIcon-notes_Assets_notes-bottom.svg",
+          "name" : "notes-bottom",
+          "opacity-specializations" : [
+            {
+              "value" : 0.80000001192092896
+            },
+            {
+              "appearance" : "dark",
+              "value" : 0.60000002384185791
+            }
+          ]
+        },
+        {
+          "blend-mode" : "normal",
+          "fill-specializations" : [
+            {
+              "value" : "none"
+            },
+            {
+              "appearance" : "tinted",
+              "value" : {
+                "solid" : "gray:0.298999995,1"
+              }
+            }
+          ],
+          "glass" : true,
+          "image-name" : "002_AppIcon-notes_Assets_notes-middle.svg",
+          "name" : "notes-middle",
+          "opacity" : 1
+        },
+        {
+          "blend-mode" : "normal",
+          "fill-specializations" : [
+            {
+              "value" : {
+                "solid" : "srgb:1,1,1,1"
+              }
+            },
+            {
+              "appearance" : "dark",
+              "value" : {
+                "solid" : "srgb:0.933000028,0.838999987,0.451000005,1"
+              }
+            },
+            {
+              "appearance" : "tinted",
+              "value" : {
+                "solid" : "gray:0.94599998,1"
+              }
+            }
+          ],
+          "glass" : false,
+          "image-name" : "001_AppIcon-notes_Assets_notes-bottom.svg",
+          "name" : "notes-bottom",
+          "opacity" : 0.89999997615814209
+        }
+      ],
+      "lighting" : "individual",
+      "name" : "Group",
+      "opacity" : 1,
+      "refractivity" : {
+        "depth" : 0,
+        "enabled" : false,
+        "strength" : 0
+      },
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "specular" : "automatic",
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}

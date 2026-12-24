@@ -1,0 +1,2 @@
+icons/_renditions/Duolingo/AppIcon__duo_dark_icon.png|1024|1024|0.027450980392156862|0.36470588235294116|0.0|1.0|0.0
+icons/_renditions/Duolingo/AppIcon__duo_icon.png|1024|1024|0.34509803921568627|0.8|0.00784313725490196|1.0|0.0

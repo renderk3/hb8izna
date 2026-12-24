@@ -1,0 +1,2 @@
+icons/_renditions/Photoshop/AppIcon__AppIcon_1024.png|1024|1024|0.0|0.11764705882352941|0.21176470588235294|1.0|0.0
+icons/_renditions/Photoshop/AppIcon__AppIcon_Dark_1024.png|1024|1024|0.0|0.0|0.0|0.0|0.8112897872924805

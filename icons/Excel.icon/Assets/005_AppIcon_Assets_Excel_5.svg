@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Generator: Apple Native CoreSVG 362-->
+<!DOCTYPE svg
+PUBLIC "-//W3C//DTD SVG 1.1//EN"
+       "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024">
+ <defs>
+  <radialGradient id="paint0_radial_935_1549" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(128 486.588) rotate(45) scale(471.11 1341.12)">
+   <stop offset="0" stop-color="#20a85e" stop-opacity="1"/>
+   <stop offset="0.94375" stop-color="#09442a" stop-opacity="1"/>
+  </radialGradient>
+ </defs>
+ <rect fill="url(#paint0_radial_935_1549)" height="333.125" rx="67.2656" width="333.125" x="128" y="486.588"/>
+</svg>

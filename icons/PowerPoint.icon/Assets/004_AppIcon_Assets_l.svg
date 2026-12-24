@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Generator: Apple Native CoreSVG 362-->
+<!DOCTYPE svg
+PUBLIC "-//W3C//DTD SVG 1.1//EN"
+       "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1025 1024">
+ <defs>
+  <clipPath id="clip0_947_9707">
+   <rect fill="white" height="820" transform="translate(116.966 102)" width="820" x="0" y="0"/>
+  </clipPath>
+ </defs>
+ <g clip-path="url(#clip0_947_9707)">
+  <path d="M271.192 684.209V742.625H230.777V563.25H293.213C315.568 563.25 332.585 568.128 344.263 577.885C356.025 587.642 361.905 602.11 361.905 621.29C361.905 641.054 355.316 656.482 342.136 667.573C329.04 678.664 311.439 684.209 289.334 684.209H271.192ZM271.192 594.272V653.188H288.083C298.093 653.188 305.809 650.561 311.231 645.307C316.653 640.054 319.364 632.507 319.364 622.666C319.364 613.577 316.694 606.572 311.356 601.652C306.101 596.732 298.552 594.272 288.709 594.272H271.192Z" fill="white"/>
+ </g>
+</svg>

@@ -1,0 +1,1388 @@
+{
+  "appearances" : {
+    "ISAppearanceTintable" : {
+      "appearance" : "ISAppearanceTintable",
+      "appearanceIdentifier" : 10,
+      "catalogAppearanceName" : "ISAppearanceTintable",
+      "class" : "CUINamedIconLayerStack",
+      "dataRepresentationFile" : "musicValkyrie__ISAppearanceTintable.dataRep",
+      "displayGamut" : 0,
+      "idiom" : 0,
+      "layers" : [
+        {
+          "appearance" : "UIAppearanceAny",
+          "appearanceIdentifier" : 0,
+          "class" : "CUINamedGradient",
+          "displayGamut" : 0,
+          "gradient" : {
+            "colors" : [
+              {
+                "colorSpace" : "kCGColorSpaceGenericGrayGamma2_2",
+                "components" : [
+                  1,
+                  1
+                ]
+              },
+              {
+                "colorSpace" : "kCGColorSpaceGenericGrayGamma2_2",
+                "components" : [
+                  0.92500001192092896,
+                  1
+                ]
+              }
+            ],
+            "end" : {
+              "x" : 0.5,
+              "y" : 1
+            },
+            "start" : {
+              "x" : 0.5,
+              "y" : 0
+            },
+            "stops" : [
+              0,
+              1
+            ],
+            "type" : 1
+          },
+          "idiom" : 0,
+          "name" : "musicValkyrie_Assets\/system-light",
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUIThemeNamedColorGradientRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 0,
+            "properties" : null,
+            "sourceDataLength" : 318,
+            "subtype" : 0,
+            "type" : 1021,
+            "utiType" : ""
+          },
+          "renditionName" : "musicValkyrie_Assets\/system-light",
+          "scale" : 1
+        },
+        {
+          "appearance" : "ISAppearanceTintable",
+          "appearanceIdentifier" : 10,
+          "blendMode" : 0,
+          "blurStrength" : 0,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "001_musicValkyrie_Assets_1.note100626.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : null,
+              "displayGamut" : 0,
+              "fillName" : "musicValkyrie_Assets\/Gradient-9",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : {
+                "colors" : [
+                  {
+                    "colorSpace" : "kCGColorSpaceDisplayP3",
+                    "components" : [
+                      0.99000000953674316,
+                      0.99000000953674316,
+                      0.99000000953674316,
+                      1
+                    ]
+                  },
+                  {
+                    "colorSpace" : "kCGColorSpaceDisplayP3",
+                    "components" : [
+                      0.9100000262260437,
+                      0.9100000262260437,
+                      0.9100000262260437,
+                      1
+                    ]
+                  }
+                ],
+                "end" : {
+                  "x" : 0.5,
+                  "y" : 0.95281994342803955
+                },
+                "start" : {
+                  "x" : 0.47356975078582764,
+                  "y" : 0.22976168990135193
+                },
+                "stops" : [
+                  0,
+                  1
+                ],
+                "type" : 1
+              },
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "musicValkyrie_Assets\/1.note100626",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 2408,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 0
+            }
+          ],
+          "name" : "musicValkyrie\/Music Note",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 412,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0.5,
+          "shadowStyle" : 3,
+          "specularPlacement" : 0,
+          "translucency" : 0.23000000417232513
+        },
+        {
+          "appearance" : "ISAppearanceTintable",
+          "appearanceIdentifier" : 10,
+          "blendMode" : 3,
+          "blurStrength" : 0,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "002_musicValkyrie_Assets_2.note.reduced.svg",
+              "blendMode" : 3,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : null,
+              "displayGamut" : 0,
+              "fillName" : "musicValkyrie_Assets\/Gradient-5",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : {
+                "colors" : [
+                  {
+                    "colorSpace" : "kCGColorSpaceDisplayP3",
+                    "components" : [
+                      0.039999999105930328,
+                      0.039999999105930328,
+                      0.039999999105930328,
+                      0.5
+                    ]
+                  },
+                  {
+                    "colorSpace" : "kCGColorSpaceSRGB",
+                    "components" : [
+                      0.63599997758865356,
+                      0.63599997758865356,
+                      0.63599997758865356,
+                      0.41999998688697815
+                    ]
+                  }
+                ],
+                "end" : {
+                  "x" : 0.61351668834686279,
+                  "y" : 0.79111230373382568
+                },
+                "start" : {
+                  "x" : 0.5,
+                  "y" : 0.53703093528747559
+                },
+                "stops" : [
+                  0,
+                  1
+                ],
+                "type" : 1
+              },
+              "hasLightingEffects" : false,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "musicValkyrie_Assets\/2.note.reduced",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 2899,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 0
+            }
+          ],
+          "name" : "musicValkyrie\/Specular 2",
+          "opacity" : 0,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 412,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0,
+          "shadowStyle" : 3,
+          "specularPlacement" : 1,
+          "translucency" : 0
+        },
+        {
+          "appearance" : "ISAppearanceTintable",
+          "appearanceIdentifier" : 10,
+          "blendMode" : 3,
+          "blurStrength" : 0,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "002_musicValkyrie_Assets_2.note.reduced.svg",
+              "blendMode" : 3,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : null,
+              "displayGamut" : 0,
+              "fillName" : "musicValkyrie_Assets\/Gradient-3",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : {
+                "colors" : [
+                  {
+                    "colorSpace" : "kCGColorSpaceDisplayP3",
+                    "components" : [
+                      0.039999999105930328,
+                      0.039999999105930328,
+                      0.039999999105930328,
+                      0.5
+                    ]
+                  },
+                  {
+                    "colorSpace" : "kCGColorSpaceSRGB",
+                    "components" : [
+                      0.32400000095367432,
+                      0.32400000095367432,
+                      0.32400000095367432,
+                      0.41999998688697815
+                    ]
+                  }
+                ],
+                "end" : {
+                  "x" : 0.61351668834686279,
+                  "y" : 0.79111230373382568
+                },
+                "start" : {
+                  "x" : 0.5,
+                  "y" : 0.53703093528747559
+                },
+                "stops" : [
+                  0,
+                  1
+                ],
+                "type" : 1
+              },
+              "hasLightingEffects" : false,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "musicValkyrie_Assets\/2.note.reduced",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 2899,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 0
+            }
+          ],
+          "name" : "musicValkyrie\/Specular",
+          "opacity" : 0,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 412,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0,
+          "shadowStyle" : 3,
+          "specularPlacement" : 1,
+          "translucency" : 0
+        }
+      ],
+      "name" : "musicValkyrie",
+      "renderingProperties" : null,
+      "rendition" : {
+        "blendMode" : 0,
+        "class" : "_CUILayerStackRendition",
+        "dataLength" : 0,
+        "isOpaque" : false,
+        "isTintable" : false,
+        "isVectorBased" : false,
+        "objectVersion" : 0,
+        "opacity" : 1,
+        "properties" : null,
+        "sourceDataLength" : 696,
+        "subtype" : 0,
+        "type" : 1019,
+        "utiType" : "public.layeredimage"
+      },
+      "renditionName" : "musicValkyrie.iconstack",
+      "scale" : 1,
+      "size" : {
+        "height" : 1024,
+        "width" : 1024
+      },
+      "sourceObjectVersion" : 0
+    },
+    "UIAppearanceDark" : {
+      "appearance" : "UIAppearanceDark",
+      "appearanceIdentifier" : 1,
+      "catalogAppearanceName" : "UIAppearanceDark",
+      "class" : "CUINamedIconLayerStack",
+      "dataRepresentationFile" : "musicValkyrie__UIAppearanceDark.dataRep",
+      "displayGamut" : 0,
+      "idiom" : 0,
+      "layers" : [
+        {
+          "appearance" : "UIAppearanceAny",
+          "appearanceIdentifier" : 0,
+          "class" : "CUINamedGradient",
+          "displayGamut" : 0,
+          "gradient" : {
+            "colors" : [
+              {
+                "colorSpace" : "kCGColorSpaceGenericGrayGamma2_2",
+                "components" : [
+                  0.19200000166893005,
+                  1
+                ]
+              },
+              {
+                "colorSpace" : "kCGColorSpaceGenericGrayGamma2_2",
+                "components" : [
+                  0.078000001609325409,
+                  1
+                ]
+              }
+            ],
+            "end" : {
+              "x" : 0.5,
+              "y" : 1
+            },
+            "start" : {
+              "x" : 0.5,
+              "y" : 0
+            },
+            "stops" : [
+              0,
+              1
+            ],
+            "type" : 1
+          },
+          "idiom" : 0,
+          "name" : "musicValkyrie_Assets\/system-dark",
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUIThemeNamedColorGradientRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 0,
+            "properties" : null,
+            "sourceDataLength" : 318,
+            "subtype" : 0,
+            "type" : 1021,
+            "utiType" : ""
+          },
+          "renditionName" : "musicValkyrie_Assets\/system-dark",
+          "scale" : 1
+        },
+        {
+          "appearance" : "UIAppearanceDark",
+          "appearanceIdentifier" : 1,
+          "blendMode" : 0,
+          "blurStrength" : 0,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : false,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "001_musicValkyrie_Assets_1.note100626.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : null,
+              "displayGamut" : 0,
+              "fillName" : "musicValkyrie_Assets\/Gradient-8",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : {
+                "colors" : [
+                  {
+                    "colorSpace" : "kCGColorSpaceDisplayP3",
+                    "components" : [
+                      0.94999998807907104,
+                      0.94999998807907104,
+                      0.94999998807907104,
+                      1
+                    ]
+                  },
+                  {
+                    "colorSpace" : "kCGColorSpaceDisplayP3",
+                    "components" : [
+                      0.89300000667572021,
+                      0.89300000667572021,
+                      0.89300000667572021,
+                      1
+                    ]
+                  }
+                ],
+                "end" : {
+                  "x" : 0.47400349378585815,
+                  "y" : 0.85841745138168335
+                },
+                "start" : {
+                  "x" : 0.5,
+                  "y" : 1
+                },
+                "stops" : [
+                  0,
+                  1
+                ],
+                "type" : 1
+              },
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "musicValkyrie_Assets\/1.note100626",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 2408,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 0
+            }
+          ],
+          "name" : "musicValkyrie\/Music Note",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 412,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0.30000001192092896,
+          "shadowStyle" : 2,
+          "specularPlacement" : 0,
+          "translucency" : 0.30000001192092896
+        },
+        {
+          "appearance" : "UIAppearanceDark",
+          "appearanceIdentifier" : 1,
+          "blendMode" : 2,
+          "blurStrength" : 0,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "002_musicValkyrie_Assets_2.note.reduced.svg",
+              "blendMode" : 3,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : null,
+              "displayGamut" : 0,
+              "fillName" : "musicValkyrie_Assets\/Gradient-6",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : {
+                "colors" : [
+                  {
+                    "colorSpace" : "kCGColorSpaceDisplayP3",
+                    "components" : [
+                      0.039999999105930328,
+                      0.039999999105930328,
+                      0.039999999105930328,
+                      1
+                    ]
+                  },
+                  {
+                    "colorSpace" : "kCGColorSpaceDisplayP3",
+                    "components" : [
+                      0.94999998807907104,
+                      0.94999998807907104,
+                      0.94999998807907104,
+                      1
+                    ]
+                  }
+                ],
+                "end" : {
+                  "x" : 0.5,
+                  "y" : 0
+                },
+                "start" : {
+                  "x" : 0.5,
+                  "y" : 1
+                },
+                "stops" : [
+                  0,
+                  1
+                ],
+                "type" : 1
+              },
+              "hasLightingEffects" : false,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "musicValkyrie_Assets\/2.note.reduced",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 2899,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 0
+            }
+          ],
+          "name" : "musicValkyrie\/Specular 2",
+          "opacity" : 0,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 412,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0.25999999046325684,
+          "shadowStyle" : 0,
+          "specularPlacement" : 1,
+          "translucency" : 0
+        },
+        {
+          "appearance" : "UIAppearanceDark",
+          "appearanceIdentifier" : 1,
+          "blendMode" : 0,
+          "blurStrength" : 0,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "002_musicValkyrie_Assets_2.note.reduced.svg",
+              "blendMode" : 3,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : null,
+              "displayGamut" : 0,
+              "fillName" : "musicValkyrie_Assets\/Gradient-4",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : {
+                "colors" : [
+                  {
+                    "colorSpace" : "kCGColorSpaceDisplayP3",
+                    "components" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "colorSpace" : "kCGColorSpaceDisplayP3",
+                    "components" : [
+                      0.95099997520446777,
+                      0.94700002670288086,
+                      0.94700002670288086,
+                      1
+                    ]
+                  }
+                ],
+                "end" : {
+                  "x" : 0.64306873083114624,
+                  "y" : 1
+                },
+                "start" : {
+                  "x" : 0.66691595315933228,
+                  "y" : 0
+                },
+                "stops" : [
+                  0,
+                  1
+                ],
+                "type" : 1
+              },
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "musicValkyrie_Assets\/2.note.reduced",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 2899,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 0
+            }
+          ],
+          "name" : "musicValkyrie\/Specular",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 412,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0.25999999046325684,
+          "shadowStyle" : 0,
+          "specularPlacement" : 1,
+          "translucency" : 0
+        }
+      ],
+      "name" : "musicValkyrie",
+      "renderingProperties" : null,
+      "rendition" : {
+        "blendMode" : 0,
+        "class" : "_CUILayerStackRendition",
+        "dataLength" : 0,
+        "isOpaque" : false,
+        "isTintable" : false,
+        "isVectorBased" : false,
+        "objectVersion" : 0,
+        "opacity" : 1,
+        "properties" : null,
+        "sourceDataLength" : 696,
+        "subtype" : 0,
+        "type" : 1019,
+        "utiType" : "public.layeredimage"
+      },
+      "renditionName" : "musicValkyrie.iconstack",
+      "scale" : 1,
+      "size" : {
+        "height" : 1024,
+        "width" : 1024
+      },
+      "sourceObjectVersion" : 0
+    },
+    "UIAppearanceLight" : {
+      "appearance" : "UIAppearanceLight",
+      "appearanceIdentifier" : 4,
+      "catalogAppearanceName" : "UIAppearanceLight",
+      "class" : "CUINamedIconLayerStack",
+      "dataRepresentationFile" : "musicValkyrie__UIAppearanceLight.dataRep",
+      "displayGamut" : 0,
+      "idiom" : 0,
+      "layers" : [
+        {
+          "appearance" : "UIAppearanceAny",
+          "appearanceIdentifier" : 0,
+          "class" : "CUINamedGradient",
+          "displayGamut" : 0,
+          "gradient" : {
+            "colors" : [
+              {
+                "colorSpace" : "kCGColorSpaceGenericGrayGamma2_2",
+                "components" : [
+                  1,
+                  1
+                ]
+              },
+              {
+                "colorSpace" : "kCGColorSpaceGenericGrayGamma2_2",
+                "components" : [
+                  0.92500001192092896,
+                  1
+                ]
+              }
+            ],
+            "end" : {
+              "x" : 0.5,
+              "y" : 1
+            },
+            "start" : {
+              "x" : 0.5,
+              "y" : 0
+            },
+            "stops" : [
+              0,
+              1
+            ],
+            "type" : 1
+          },
+          "idiom" : 0,
+          "name" : "musicValkyrie_Assets\/system-light",
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUIThemeNamedColorGradientRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 0,
+            "properties" : null,
+            "sourceDataLength" : 318,
+            "subtype" : 0,
+            "type" : 1021,
+            "utiType" : ""
+          },
+          "renditionName" : "musicValkyrie_Assets\/system-light",
+          "scale" : 1
+        },
+        {
+          "appearance" : "UIAppearanceLight",
+          "appearanceIdentifier" : 4,
+          "blendMode" : 0,
+          "blurStrength" : 0,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : false,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "001_musicValkyrie_Assets_1.note100626.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : null,
+              "displayGamut" : 0,
+              "fillName" : "musicValkyrie_Assets\/Gradient-7",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : {
+                "colors" : [
+                  {
+                    "colorSpace" : "kCGColorSpaceDisplayP3",
+                    "components" : [
+                      0,
+                      0,
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "colorSpace" : "kCGColorSpaceGenericGrayGamma2_2",
+                    "components" : [
+                      0.18999999761581421,
+                      1
+                    ]
+                  }
+                ],
+                "end" : {
+                  "x" : 0.5,
+                  "y" : 0.95114433765411377
+                },
+                "start" : {
+                  "x" : 0.37150034308433533,
+                  "y" : 0.60519701242446899
+                },
+                "stops" : [
+                  0,
+                  1
+                ],
+                "type" : 1
+              },
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "musicValkyrie_Assets\/1.note100626",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 2408,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 0
+            }
+          ],
+          "name" : "musicValkyrie\/Music Note",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 412,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0.30000001192092896,
+          "shadowStyle" : 2,
+          "specularPlacement" : 0,
+          "translucency" : 0
+        },
+        {
+          "appearance" : "UIAppearanceLight",
+          "appearanceIdentifier" : 4,
+          "blendMode" : 3,
+          "blurStrength" : 0,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "002_musicValkyrie_Assets_2.note.reduced.svg",
+              "blendMode" : 3,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : null,
+              "displayGamut" : 0,
+              "fillName" : "musicValkyrie_Assets\/Gradient-5",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : {
+                "colors" : [
+                  {
+                    "colorSpace" : "kCGColorSpaceDisplayP3",
+                    "components" : [
+                      0.039999999105930328,
+                      0.039999999105930328,
+                      0.039999999105930328,
+                      0.5
+                    ]
+                  },
+                  {
+                    "colorSpace" : "kCGColorSpaceSRGB",
+                    "components" : [
+                      0.63599997758865356,
+                      0.63599997758865356,
+                      0.63599997758865356,
+                      0.41999998688697815
+                    ]
+                  }
+                ],
+                "end" : {
+                  "x" : 0.61351668834686279,
+                  "y" : 0.79111230373382568
+                },
+                "start" : {
+                  "x" : 0.5,
+                  "y" : 0.53703093528747559
+                },
+                "stops" : [
+                  0,
+                  1
+                ],
+                "type" : 1
+              },
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "musicValkyrie_Assets\/2.note.reduced",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 2899,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 0
+            }
+          ],
+          "name" : "musicValkyrie\/Specular 2",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 412,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0.30000001192092896,
+          "shadowStyle" : 0,
+          "specularPlacement" : 1,
+          "translucency" : 0
+        },
+        {
+          "appearance" : "UIAppearanceLight",
+          "appearanceIdentifier" : 4,
+          "blendMode" : 3,
+          "blurStrength" : 0,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "002_musicValkyrie_Assets_2.note.reduced.svg",
+              "blendMode" : 3,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : null,
+              "displayGamut" : 0,
+              "fillName" : "musicValkyrie_Assets\/Gradient-3",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : {
+                "colors" : [
+                  {
+                    "colorSpace" : "kCGColorSpaceDisplayP3",
+                    "components" : [
+                      0.039999999105930328,
+                      0.039999999105930328,
+                      0.039999999105930328,
+                      0.5
+                    ]
+                  },
+                  {
+                    "colorSpace" : "kCGColorSpaceSRGB",
+                    "components" : [
+                      0.32400000095367432,
+                      0.32400000095367432,
+                      0.32400000095367432,
+                      0.41999998688697815
+                    ]
+                  }
+                ],
+                "end" : {
+                  "x" : 0.61351668834686279,
+                  "y" : 0.79111230373382568
+                },
+                "start" : {
+                  "x" : 0.5,
+                  "y" : 0.53703093528747559
+                },
+                "stops" : [
+                  0,
+                  1
+                ],
+                "type" : 1
+              },
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "musicValkyrie_Assets\/2.note.reduced",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 2899,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 0
+            }
+          ],
+          "name" : "musicValkyrie\/Specular",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 412,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0.30000001192092896,
+          "shadowStyle" : 0,
+          "specularPlacement" : 1,
+          "translucency" : 0
+        }
+      ],
+      "name" : "musicValkyrie",
+      "renderingProperties" : null,
+      "rendition" : {
+        "blendMode" : 0,
+        "class" : "_CUILayerStackRendition",
+        "dataLength" : 0,
+        "isOpaque" : false,
+        "isTintable" : false,
+        "isVectorBased" : false,
+        "objectVersion" : 0,
+        "opacity" : 1,
+        "properties" : null,
+        "sourceDataLength" : 696,
+        "subtype" : 0,
+        "type" : 1019,
+        "utiType" : "public.layeredimage"
+      },
+      "renditionName" : "musicValkyrie.iconstack",
+      "scale" : 1,
+      "size" : {
+        "height" : 1024,
+        "width" : 1024
+      },
+      "sourceObjectVersion" : 0
+    }
+  },
+  "formatVersion" : 1,
+  "source" : {
+    "assetName" : "musicValkyrie",
+    "catalog" : "Music.car",
+    "extractor" : "recompose extract (Apple CoreUI runtime)"
+  }
+}

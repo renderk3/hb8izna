@@ -1,0 +1,3 @@
+icons/_renditions/Waze/AppIcon__waze_icon_any.png|1024|1024|0.2|0.8|1.0|1.0|0.0
+icons/_renditions/Waze/AppIcon__waze_icon_dark.png|1024|1024|0.0|0.0|0.0|0.0|0.6822700500488281
+icons/_renditions/Waze/AppIcon__waze_icon_tinted.png|1024|1024|0.0|0.0|0.0|1.0|0.0

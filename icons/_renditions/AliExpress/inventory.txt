@@ -1,0 +1,18 @@
+icons/_renditions/AliExpress/AppIcon__AliExpress_App-icon_1024px.png|1024|1024|1.0|0.15294117647058825|0.3176470588235294|1.0|0.0
+icons/_renditions/AliExpress/AppIcon__AliExpress_App-icon_20px.png|20|20|1.0|0.15294117647058825|0.3176470588235294|1.0|0.0
+icons/_renditions/AliExpress/AppIcon__AliExpress_App-icon_20px（2x） 1.png|40|40|1.0|0.15294117647058825|0.3176470588235294|1.0|0.0
+icons/_renditions/AliExpress/AppIcon__AliExpress_App-icon_20px（2x）.png|40|40|1.0|0.15294117647058825|0.3176470588235294|1.0|0.0
+icons/_renditions/AliExpress/AppIcon__AliExpress_App-icon_20px（3x）.png|60|60|1.0|0.15294117647058825|0.3176470588235294|1.0|0.0
+icons/_renditions/AliExpress/AppIcon__AliExpress_App-icon_29px.png|29|29|1.0|0.15294117647058825|0.3176470588235294|1.0|0.0
+icons/_renditions/AliExpress/AppIcon__AliExpress_App-icon_29px（2x） 1.png|58|58|1.0|0.15294117647058825|0.3176470588235294|1.0|0.0
+icons/_renditions/AliExpress/AppIcon__AliExpress_App-icon_29px（2x）.png|58|58|1.0|0.15294117647058825|0.3176470588235294|1.0|0.0
+icons/_renditions/AliExpress/AppIcon__AliExpress_App-icon_29px（3x）.png|87|87|1.0|0.15294117647058825|0.3176470588235294|1.0|0.0
+icons/_renditions/AliExpress/AppIcon__AliExpress_App-icon_40px.png|40|40|1.0|0.15294117647058825|0.3176470588235294|1.0|0.0
+icons/_renditions/AliExpress/AppIcon__AliExpress_App-icon_40px（2x） 1.png|80|80|1.0|0.15294117647058825|0.3176470588235294|1.0|0.0
+icons/_renditions/AliExpress/AppIcon__AliExpress_App-icon_40px（2x）.png|80|80|1.0|0.15294117647058825|0.3176470588235294|1.0|0.0
+icons/_renditions/AliExpress/AppIcon__AliExpress_App-icon_40px（3x）.png|120|120|1.0|0.15294117647058825|0.3176470588235294|1.0|0.0
+icons/_renditions/AliExpress/AppIcon__AliExpress_App-icon_60px（2x）.png|120|120|1.0|0.15294117647058825|0.3176470588235294|1.0|0.0
+icons/_renditions/AliExpress/AppIcon__AliExpress_App-icon_60px（3x）.png|180|180|1.0|0.15294117647058825|0.3176470588235294|1.0|0.0
+icons/_renditions/AliExpress/AppIcon__AliExpress_App-icon_76px.png|76|76|1.0|0.15294117647058825|0.3176470588235294|1.0|0.0
+icons/_renditions/AliExpress/AppIcon__AliExpress_App-icon_76px（2x）.png|152|152|1.0|0.15294117647058825|0.3176470588235294|1.0|0.0
+icons/_renditions/AliExpress/AppIcon__AliExpress_App-icon_83.5（2x）.png|167|167|1.0|0.15294117647058825|0.3176470588235294|1.0|0.0

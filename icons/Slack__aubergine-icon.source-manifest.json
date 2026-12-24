@@ -1,0 +1,1451 @@
+{
+  "appearances" : {
+    "ISAppearanceTintable" : {
+      "appearance" : "ISAppearanceTintable",
+      "appearanceIdentifier" : 10,
+      "catalogAppearanceName" : "ISAppearanceTintable",
+      "class" : "CUINamedIconLayerStack",
+      "dataRepresentationFile" : "aubergine-icon__ISAppearanceTintable.dataRep",
+      "displayGamut" : 0,
+      "idiom" : 0,
+      "layers" : [
+        {
+          "appearance" : "UIAppearanceAny",
+          "appearanceIdentifier" : 0,
+          "class" : "CUINamedGradient",
+          "displayGamut" : 0,
+          "gradient" : {
+            "colors" : [
+              {
+                "colorSpace" : "kCGColorSpaceDisplayP3",
+                "components" : [
+                  0.37999999523162842,
+                  0.12200000137090683,
+                  0.41200000047683716,
+                  1
+                ]
+              },
+              {
+                "colorSpace" : "kCGColorSpaceSRGB",
+                "components" : [
+                  0.28999999165534973,
+                  0.082000002264976501,
+                  0.29399999976158142,
+                  1
+                ]
+              }
+            ],
+            "end" : {
+              "x" : 0.5,
+              "y" : 1
+            },
+            "start" : {
+              "x" : 0.5,
+              "y" : 0
+            },
+            "stops" : [
+              0,
+              1
+            ],
+            "type" : 1
+          },
+          "idiom" : 0,
+          "name" : "aubergine-icon_Assets\/Gradient-1",
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUIThemeNamedColorGradientRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 0,
+            "properties" : null,
+            "sourceDataLength" : 320,
+            "subtype" : 0,
+            "type" : 1021,
+            "utiType" : ""
+          },
+          "renditionName" : "aubergine-icon_Assets\/Gradient-1",
+          "scale" : 1
+        },
+        {
+          "appearance" : "ISAppearanceTintable",
+          "appearanceIdentifier" : 10,
+          "blendMode" : 0,
+          "blurStrength" : 0.5,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "001_aubergine-icon_Assets_4_Red.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : {
+                "colorSpace" : "kCGColorSpaceExtendedGray",
+                "components" : [
+                  1,
+                  1
+                ]
+              },
+              "displayGamut" : 0,
+              "fillName" : "aubergine-icon_Assets\/Color-1",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : null,
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "aubergine-icon_Assets\/4_Red",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 996,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            }
+          ],
+          "name" : "aubergine-icon\/Group 4",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 410,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0.40000000596046448,
+          "shadowStyle" : 2,
+          "specularPlacement" : 0,
+          "translucency" : 0.15000000596046448
+        },
+        {
+          "appearance" : "ISAppearanceTintable",
+          "appearanceIdentifier" : 10,
+          "blendMode" : 0,
+          "blurStrength" : 0.5,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "002_aubergine-icon_Assets_3_Yellow.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : {
+                "colorSpace" : "kCGColorSpaceExtendedGray",
+                "components" : [
+                  1,
+                  1
+                ]
+              },
+              "displayGamut" : 0,
+              "fillName" : "aubergine-icon_Assets\/Color-1",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : null,
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "aubergine-icon_Assets\/3_Yellow",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 985,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            }
+          ],
+          "name" : "aubergine-icon\/Group 3",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 410,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0.40000000596046448,
+          "shadowStyle" : 2,
+          "specularPlacement" : 0,
+          "translucency" : 0.15000000596046448
+        },
+        {
+          "appearance" : "ISAppearanceTintable",
+          "appearanceIdentifier" : 10,
+          "blendMode" : 0,
+          "blurStrength" : 0.5,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "003_aubergine-icon_Assets_2_Green.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : {
+                "colorSpace" : "kCGColorSpaceExtendedGray",
+                "components" : [
+                  1,
+                  1
+                ]
+              },
+              "displayGamut" : 0,
+              "fillName" : "aubergine-icon_Assets\/Color-1",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : null,
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "aubergine-icon_Assets\/2_Green",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 991,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            }
+          ],
+          "name" : "aubergine-icon\/Group 2",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 410,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0.40000000596046448,
+          "shadowStyle" : 2,
+          "specularPlacement" : 0,
+          "translucency" : 0.15000000596046448
+        },
+        {
+          "appearance" : "ISAppearanceTintable",
+          "appearanceIdentifier" : 10,
+          "blendMode" : 0,
+          "blurStrength" : 0.5,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "004_aubergine-icon_Assets_1_Blue.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : {
+                "colorSpace" : "kCGColorSpaceExtendedGray",
+                "components" : [
+                  1,
+                  1
+                ]
+              },
+              "displayGamut" : 0,
+              "fillName" : "aubergine-icon_Assets\/Color-1",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : null,
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "aubergine-icon_Assets\/1_Blue",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 956,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            }
+          ],
+          "name" : "aubergine-icon\/Group",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 410,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0.40000000596046448,
+          "shadowStyle" : 2,
+          "specularPlacement" : 0,
+          "translucency" : 0.15000000596046448
+        }
+      ],
+      "name" : "aubergine-icon",
+      "renderingProperties" : null,
+      "rendition" : {
+        "blendMode" : 0,
+        "class" : "_CUILayerStackRendition",
+        "dataLength" : 0,
+        "isOpaque" : false,
+        "isTintable" : false,
+        "isVectorBased" : false,
+        "objectVersion" : 0,
+        "opacity" : 1,
+        "properties" : null,
+        "sourceDataLength" : 789,
+        "subtype" : 0,
+        "type" : 1019,
+        "utiType" : "public.layeredimage"
+      },
+      "renditionName" : "aubergine-icon.iconstack",
+      "scale" : 1,
+      "size" : {
+        "height" : 1024,
+        "width" : 1024
+      },
+      "sourceObjectVersion" : 0
+    },
+    "UIAppearanceDark" : {
+      "appearance" : "UIAppearanceDark",
+      "appearanceIdentifier" : 1,
+      "catalogAppearanceName" : "UIAppearanceDark",
+      "class" : "CUINamedIconLayerStack",
+      "dataRepresentationFile" : "aubergine-icon__UIAppearanceDark.dataRep",
+      "displayGamut" : 0,
+      "idiom" : 0,
+      "layers" : [
+        {
+          "appearance" : "UIAppearanceAny",
+          "appearanceIdentifier" : 0,
+          "class" : "CUINamedGradient",
+          "displayGamut" : 0,
+          "gradient" : {
+            "colors" : [
+              {
+                "colorSpace" : "kCGColorSpaceDisplayP3",
+                "components" : [
+                  0.28999999165534973,
+                  0.082000002264976501,
+                  0.29399999976158142,
+                  1
+                ]
+              },
+              {
+                "colorSpace" : "kCGColorSpaceDisplayP3",
+                "components" : [
+                  0.22400000691413879,
+                  0.024000000208616257,
+                  0.22699999809265137,
+                  1
+                ]
+              }
+            ],
+            "end" : {
+              "x" : 0.5,
+              "y" : 1
+            },
+            "start" : {
+              "x" : 0.5,
+              "y" : 0
+            },
+            "stops" : [
+              0,
+              1
+            ],
+            "type" : 1
+          },
+          "idiom" : 0,
+          "name" : "aubergine-icon_Assets\/Gradient-2",
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUIThemeNamedColorGradientRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 0,
+            "properties" : null,
+            "sourceDataLength" : 320,
+            "subtype" : 0,
+            "type" : 1021,
+            "utiType" : ""
+          },
+          "renditionName" : "aubergine-icon_Assets\/Gradient-2",
+          "scale" : 1
+        },
+        {
+          "appearance" : "UIAppearanceDark",
+          "appearanceIdentifier" : 1,
+          "blendMode" : 0,
+          "blurStrength" : 1,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "001_aubergine-icon_Assets_4_Red.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : {
+                "colorSpace" : "kCGColorSpaceSRGB",
+                "components" : [
+                  0.87800002098083496,
+                  0.11800000071525574,
+                  0.3529999852180481,
+                  1
+                ]
+              },
+              "displayGamut" : 0,
+              "fillName" : "aubergine-icon_Assets\/Color-9",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : null,
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "aubergine-icon_Assets\/4_Red",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 996,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            }
+          ],
+          "name" : "aubergine-icon\/Group 4",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 410,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0.6600000262260437,
+          "shadowStyle" : 2,
+          "specularPlacement" : 0,
+          "translucency" : 0.25
+        },
+        {
+          "appearance" : "UIAppearanceDark",
+          "appearanceIdentifier" : 1,
+          "blendMode" : 0,
+          "blurStrength" : 1,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "002_aubergine-icon_Assets_3_Yellow.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : {
+                "colorSpace" : "kCGColorSpaceSRGB",
+                "components" : [
+                  0.92500001192092896,
+                  0.69800001382827759,
+                  0.18000000715255737,
+                  1
+                ]
+              },
+              "displayGamut" : 0,
+              "fillName" : "aubergine-icon_Assets\/Color-8",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : null,
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "aubergine-icon_Assets\/3_Yellow",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 985,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            }
+          ],
+          "name" : "aubergine-icon\/Group 3",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 410,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0.6600000262260437,
+          "shadowStyle" : 2,
+          "specularPlacement" : 0,
+          "translucency" : 0.25
+        },
+        {
+          "appearance" : "UIAppearanceDark",
+          "appearanceIdentifier" : 1,
+          "blendMode" : 0,
+          "blurStrength" : 1,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "003_aubergine-icon_Assets_2_Green.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : {
+                "colorSpace" : "kCGColorSpaceSRGB",
+                "components" : [
+                  0.18000000715255737,
+                  0.71399998664855957,
+                  0.49000000953674316,
+                  1
+                ]
+              },
+              "displayGamut" : 0,
+              "fillName" : "aubergine-icon_Assets\/Color-7",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : null,
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "aubergine-icon_Assets\/2_Green",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 991,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            }
+          ],
+          "name" : "aubergine-icon\/Group 2",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 410,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0.6600000262260437,
+          "shadowStyle" : 2,
+          "specularPlacement" : 0,
+          "translucency" : 0.25
+        },
+        {
+          "appearance" : "UIAppearanceDark",
+          "appearanceIdentifier" : 1,
+          "blendMode" : 0,
+          "blurStrength" : 1,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "004_aubergine-icon_Assets_1_Blue.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : {
+                "colorSpace" : "kCGColorSpaceSRGB",
+                "components" : [
+                  0.21199999749660492,
+                  0.77300000190734863,
+                  0.94099998474121094,
+                  1
+                ]
+              },
+              "displayGamut" : 0,
+              "fillName" : "aubergine-icon_Assets\/Color-6",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : null,
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "aubergine-icon_Assets\/1_Blue",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 956,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            }
+          ],
+          "name" : "aubergine-icon\/Group",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 410,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0.6600000262260437,
+          "shadowStyle" : 2,
+          "specularPlacement" : 0,
+          "translucency" : 0.25
+        }
+      ],
+      "name" : "aubergine-icon",
+      "renderingProperties" : null,
+      "rendition" : {
+        "blendMode" : 0,
+        "class" : "_CUILayerStackRendition",
+        "dataLength" : 0,
+        "isOpaque" : false,
+        "isTintable" : false,
+        "isVectorBased" : false,
+        "objectVersion" : 0,
+        "opacity" : 1,
+        "properties" : null,
+        "sourceDataLength" : 789,
+        "subtype" : 0,
+        "type" : 1019,
+        "utiType" : "public.layeredimage"
+      },
+      "renditionName" : "aubergine-icon.iconstack",
+      "scale" : 1,
+      "size" : {
+        "height" : 1024,
+        "width" : 1024
+      },
+      "sourceObjectVersion" : 0
+    },
+    "UIAppearanceLight" : {
+      "appearance" : "UIAppearanceLight",
+      "appearanceIdentifier" : 4,
+      "catalogAppearanceName" : "UIAppearanceLight",
+      "class" : "CUINamedIconLayerStack",
+      "dataRepresentationFile" : "aubergine-icon__UIAppearanceLight.dataRep",
+      "displayGamut" : 0,
+      "idiom" : 0,
+      "layers" : [
+        {
+          "appearance" : "UIAppearanceAny",
+          "appearanceIdentifier" : 0,
+          "class" : "CUINamedGradient",
+          "displayGamut" : 0,
+          "gradient" : {
+            "colors" : [
+              {
+                "colorSpace" : "kCGColorSpaceDisplayP3",
+                "components" : [
+                  0.37999999523162842,
+                  0.12200000137090683,
+                  0.41200000047683716,
+                  1
+                ]
+              },
+              {
+                "colorSpace" : "kCGColorSpaceSRGB",
+                "components" : [
+                  0.28999999165534973,
+                  0.082000002264976501,
+                  0.29399999976158142,
+                  1
+                ]
+              }
+            ],
+            "end" : {
+              "x" : 0.5,
+              "y" : 1
+            },
+            "start" : {
+              "x" : 0.5,
+              "y" : 0
+            },
+            "stops" : [
+              0,
+              1
+            ],
+            "type" : 1
+          },
+          "idiom" : 0,
+          "name" : "aubergine-icon_Assets\/Gradient-1",
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUIThemeNamedColorGradientRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 0,
+            "properties" : null,
+            "sourceDataLength" : 320,
+            "subtype" : 0,
+            "type" : 1021,
+            "utiType" : ""
+          },
+          "renditionName" : "aubergine-icon_Assets\/Gradient-1",
+          "scale" : 1
+        },
+        {
+          "appearance" : "UIAppearanceLight",
+          "appearanceIdentifier" : 4,
+          "blendMode" : 0,
+          "blurStrength" : 0.5,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "001_aubergine-icon_Assets_4_Red.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : {
+                "colorSpace" : "kCGColorSpaceSRGB",
+                "components" : [
+                  0.87800002098083496,
+                  0.11800000071525574,
+                  0.3529999852180481,
+                  1
+                ]
+              },
+              "displayGamut" : 0,
+              "fillName" : "aubergine-icon_Assets\/Color-9",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : null,
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "aubergine-icon_Assets\/4_Red",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 996,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            }
+          ],
+          "name" : "aubergine-icon\/Group 4",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 410,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0.40000000596046448,
+          "shadowStyle" : 2,
+          "specularPlacement" : 0,
+          "translucency" : 0.15000000596046448
+        },
+        {
+          "appearance" : "UIAppearanceLight",
+          "appearanceIdentifier" : 4,
+          "blendMode" : 0,
+          "blurStrength" : 0.5,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "002_aubergine-icon_Assets_3_Yellow.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : {
+                "colorSpace" : "kCGColorSpaceSRGB",
+                "components" : [
+                  0.92500001192092896,
+                  0.69800001382827759,
+                  0.18000000715255737,
+                  1
+                ]
+              },
+              "displayGamut" : 0,
+              "fillName" : "aubergine-icon_Assets\/Color-8",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : null,
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "aubergine-icon_Assets\/3_Yellow",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 985,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            }
+          ],
+          "name" : "aubergine-icon\/Group 3",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 410,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0.40000000596046448,
+          "shadowStyle" : 2,
+          "specularPlacement" : 0,
+          "translucency" : 0.15000000596046448
+        },
+        {
+          "appearance" : "UIAppearanceLight",
+          "appearanceIdentifier" : 4,
+          "blendMode" : 0,
+          "blurStrength" : 0.5,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "003_aubergine-icon_Assets_2_Green.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : {
+                "colorSpace" : "kCGColorSpaceSRGB",
+                "components" : [
+                  0.18000000715255737,
+                  0.71399998664855957,
+                  0.49000000953674316,
+                  1
+                ]
+              },
+              "displayGamut" : 0,
+              "fillName" : "aubergine-icon_Assets\/Color-7",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : null,
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "aubergine-icon_Assets\/2_Green",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 991,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            }
+          ],
+          "name" : "aubergine-icon\/Group 2",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 410,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0.40000000596046448,
+          "shadowStyle" : 2,
+          "specularPlacement" : 0,
+          "translucency" : 0.15000000596046448
+        },
+        {
+          "appearance" : "UIAppearanceLight",
+          "appearanceIdentifier" : 4,
+          "blendMode" : 0,
+          "blurStrength" : 0.5,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "004_aubergine-icon_Assets_1_Blue.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : {
+                "colorSpace" : "kCGColorSpaceSRGB",
+                "components" : [
+                  0.21199999749660492,
+                  0.77300000190734863,
+                  0.94099998474121094,
+                  1
+                ]
+              },
+              "displayGamut" : 0,
+              "fillName" : "aubergine-icon_Assets\/Color-6",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : null,
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "aubergine-icon_Assets\/1_Blue",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 956,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            }
+          ],
+          "name" : "aubergine-icon\/Group",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 410,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0.40000000596046448,
+          "shadowStyle" : 2,
+          "specularPlacement" : 0,
+          "translucency" : 0.15000000596046448
+        }
+      ],
+      "name" : "aubergine-icon",
+      "renderingProperties" : null,
+      "rendition" : {
+        "blendMode" : 0,
+        "class" : "_CUILayerStackRendition",
+        "dataLength" : 0,
+        "isOpaque" : false,
+        "isTintable" : false,
+        "isVectorBased" : false,
+        "objectVersion" : 0,
+        "opacity" : 1,
+        "properties" : null,
+        "sourceDataLength" : 789,
+        "subtype" : 0,
+        "type" : 1019,
+        "utiType" : "public.layeredimage"
+      },
+      "renditionName" : "aubergine-icon.iconstack",
+      "scale" : 1,
+      "size" : {
+        "height" : 1024,
+        "width" : 1024
+      },
+      "sourceObjectVersion" : 0
+    }
+  },
+  "formatVersion" : 1,
+  "source" : {
+    "assetName" : "aubergine-icon",
+    "catalog" : "Slack.car",
+    "extractor" : "recompose extract (Apple CoreUI runtime)"
+  }
+}

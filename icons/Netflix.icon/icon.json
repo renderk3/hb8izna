@@ -1,0 +1,163 @@
+{
+  "features" : [
+    "refractivity",
+    "specular-location"
+  ],
+  "fill-specializations" : [
+    {
+      "value" : {
+        "solid" : "display-p3:0.0430000015,0.0430000015,0.0430000015,1"
+      }
+    },
+    {
+      "appearance" : "dark",
+      "value" : {
+        "solid" : "display-p3:0.0430000015,0.0430000015,0.0430000015,1"
+      }
+    }
+  ],
+  "groups" : [
+    {
+      "blend-mode" : "normal",
+      "blur-material" : 0.12999999523162842,
+      "layers" : [
+        {
+          "blend-mode" : "normal",
+          "fill-specializations" : [
+            {
+              "value" : {
+                "solid" : "srgb:0.898000002,0.0350000001,0.0780000016,1"
+              }
+            },
+            {
+              "appearance" : "tinted",
+              "value" : {
+                "solid" : "srgb:1,1,1,1"
+              }
+            }
+          ],
+          "glass" : true,
+          "image-name" : "003_AppIcon_Assets_top-layer.svg",
+          "name" : "top-layer",
+          "opacity" : 1,
+          "position" : {
+            "scale" : 1.7648295454545453,
+            "translation-in-points" : [
+              -0.36874999999997726,
+              0.46590909090900823
+            ]
+          }
+        }
+      ],
+      "lighting" : "individual",
+      "name" : "Top",
+      "opacity" : 1,
+      "refractivity" : {
+        "depth" : 0,
+        "enabled" : false,
+        "strength" : 0
+      },
+      "shadow" : {
+        "kind" : "layer-color",
+        "opacity" : 0
+      },
+      "specular" : "automatic",
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0
+      }
+    },
+    {
+      "blend-mode" : "normal",
+      "layers" : [
+        {
+          "blend-mode" : "normal",
+          "fill" : "none",
+          "glass" : false,
+          "image-name" : "002_AppIcon_Assets_Shadow_Mid_Layer_4.svg",
+          "name" : "Shadow Mid Layer 4",
+          "opacity" : 1,
+          "position" : {
+            "scale" : 1.7851704545454545,
+            "translation-in-points" : [
+              -0.13125000000002274,
+              0.53409090909087809
+            ]
+          }
+        }
+      ],
+      "lighting" : "individual",
+      "name" : "Shadow",
+      "opacity" : 1,
+      "refractivity" : {
+        "depth" : 0,
+        "enabled" : false,
+        "strength" : 0
+      },
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0
+      },
+      "specular" : false,
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0
+      }
+    },
+    {
+      "blend-mode" : "normal",
+      "layers" : [
+        {
+          "blend-mode" : "normal",
+          "fill-specializations" : [
+            {
+              "value" : {
+                "solid" : "srgb:0.698000014,0.0270000007,0.063000001,1"
+              }
+            },
+            {
+              "appearance" : "tinted",
+              "value" : {
+                "solid" : "srgb:0.838999987,0.837000012,0.837000012,1"
+              }
+            }
+          ],
+          "glass" : true,
+          "image-name" : "001_AppIcon_Assets_bottom-layer.svg",
+          "name" : "bottom-layer",
+          "opacity" : 1,
+          "position" : {
+            "scale" : 1.7648295454545453,
+            "translation-in-points" : [
+              -0.36874999999997726,
+              0.46590909090900823
+            ]
+          }
+        }
+      ],
+      "lighting" : "individual",
+      "name" : "Bottom",
+      "opacity" : 1,
+      "refractivity" : {
+        "depth" : 0,
+        "enabled" : false,
+        "strength" : 0
+      },
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0
+      },
+      "specular" : "automatic",
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}

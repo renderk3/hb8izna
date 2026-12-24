@@ -1,0 +1,899 @@
+{
+  "appearances" : {
+    "ISAppearanceTintable" : {
+      "appearance" : "ISAppearanceTintable",
+      "appearanceIdentifier" : 10,
+      "catalogAppearanceName" : "ISAppearanceTintable",
+      "class" : "CUINamedIconLayerStack",
+      "dataRepresentationFile" : "AppIcon-weather__ISAppearanceTintable.dataRep",
+      "displayGamut" : 0,
+      "idiom" : 0,
+      "layers" : [
+        {
+          "appearance" : "UIAppearanceAny",
+          "appearanceIdentifier" : 0,
+          "class" : "CUINamedGradient",
+          "displayGamut" : 0,
+          "gradient" : {
+            "colors" : [
+              {
+                "colorSpace" : "kCGColorSpaceDisplayP3",
+                "components" : [
+                  0.054999999701976776,
+                  0.125,
+                  0.36899998784065247,
+                  1
+                ]
+              },
+              {
+                "colorSpace" : "kCGColorSpaceSRGB",
+                "components" : [
+                  0.58799999952316284,
+                  0.3919999897480011,
+                  1,
+                  1
+                ]
+              }
+            ],
+            "end" : {
+              "x" : 0.5,
+              "y" : 1
+            },
+            "start" : {
+              "x" : 0.5,
+              "y" : 0
+            },
+            "stops" : [
+              0,
+              1
+            ],
+            "type" : 1
+          },
+          "idiom" : 0,
+          "name" : "AppIcon-weather_Assets\/Gradient-1",
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUIThemeNamedColorGradientRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 0,
+            "properties" : null,
+            "sourceDataLength" : 322,
+            "subtype" : 0,
+            "type" : 1021,
+            "utiType" : ""
+          },
+          "renditionName" : "AppIcon-weather_Assets\/Gradient-1",
+          "scale" : 1
+        },
+        {
+          "appearance" : "ISAppearanceTintable",
+          "appearanceIdentifier" : 10,
+          "blendMode" : 0,
+          "blurStrength" : 0,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "001_AppIcon-weather_Assets_weather-moon.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : null,
+              "displayGamut" : 0,
+              "fillName" : "AppIcon-weather_Assets\/Gradient-6",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : {
+                "colors" : [
+                  {
+                    "colorSpace" : "kCGColorSpaceGenericGrayGamma2_2",
+                    "components" : [
+                      0.89600002765655518,
+                      1
+                    ]
+                  },
+                  {
+                    "colorSpace" : "kCGColorSpaceGenericGrayGamma2_2",
+                    "components" : [
+                      0.55099999904632568,
+                      1
+                    ]
+                  }
+                ],
+                "end" : {
+                  "x" : 0.5,
+                  "y" : 1
+                },
+                "start" : {
+                  "x" : 0.5,
+                  "y" : 0
+                },
+                "stops" : [
+                  0,
+                  1
+                ],
+                "type" : 1
+              },
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "AppIcon-weather_Assets\/weather-moon",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 845,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            },
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "002_AppIcon-weather_Assets_weather-cloud.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : null,
+              "displayGamut" : 0,
+              "fillName" : "AppIcon-weather_Assets\/Gradient-4",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : {
+                "colors" : [
+                  {
+                    "colorSpace" : "kCGColorSpaceGenericGrayGamma2_2",
+                    "components" : [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "colorSpace" : "kCGColorSpaceGenericGrayGamma2_2",
+                    "components" : [
+                      0.45399999618530273,
+                      1
+                    ]
+                  }
+                ],
+                "end" : {
+                  "x" : 0.5,
+                  "y" : 1
+                },
+                "start" : {
+                  "x" : 0.5,
+                  "y" : 0
+                },
+                "stops" : [
+                  0,
+                  1
+                ],
+                "type" : 1
+              },
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "AppIcon-weather_Assets\/weather-cloud",
+              "opacity" : 0.95999997854232788,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 726,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            }
+          ],
+          "name" : "AppIcon-weather\/Group",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 540,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0.5,
+          "shadowStyle" : 3,
+          "specularPlacement" : 0,
+          "translucency" : 0.40000000596046448
+        }
+      ],
+      "name" : "AppIcon-weather",
+      "renderingProperties" : null,
+      "rendition" : {
+        "blendMode" : 0,
+        "class" : "_CUILayerStackRendition",
+        "dataLength" : 0,
+        "isOpaque" : false,
+        "isTintable" : false,
+        "isVectorBased" : false,
+        "objectVersion" : 0,
+        "opacity" : 1,
+        "properties" : null,
+        "sourceDataLength" : 510,
+        "subtype" : 0,
+        "type" : 1019,
+        "utiType" : "public.layeredimage"
+      },
+      "renditionName" : "AppIcon-weather.iconstack",
+      "scale" : 1,
+      "size" : {
+        "height" : 1024,
+        "width" : 1024
+      },
+      "sourceObjectVersion" : 0
+    },
+    "UIAppearanceDark" : {
+      "appearance" : "UIAppearanceDark",
+      "appearanceIdentifier" : 1,
+      "catalogAppearanceName" : "UIAppearanceDark",
+      "class" : "CUINamedIconLayerStack",
+      "dataRepresentationFile" : "AppIcon-weather__UIAppearanceDark.dataRep",
+      "displayGamut" : 0,
+      "idiom" : 0,
+      "layers" : [
+        {
+          "appearance" : "UIAppearanceAny",
+          "appearanceIdentifier" : 0,
+          "class" : "CUINamedGradient",
+          "displayGamut" : 0,
+          "gradient" : {
+            "colors" : [
+              {
+                "colorSpace" : "kCGColorSpaceDisplayP3",
+                "components" : [
+                  0,
+                  0.027000000700354576,
+                  0.12200000137090683,
+                  1
+                ]
+              },
+              {
+                "colorSpace" : "kCGColorSpaceSRGB",
+                "components" : [
+                  0.019999999552965164,
+                  0.20000000298023224,
+                  0.3529999852180481,
+                  1
+                ]
+              }
+            ],
+            "end" : {
+              "x" : 0.5,
+              "y" : 1
+            },
+            "start" : {
+              "x" : 0.5,
+              "y" : 0
+            },
+            "stops" : [
+              0,
+              1
+            ],
+            "type" : 1
+          },
+          "idiom" : 0,
+          "name" : "AppIcon-weather_Assets\/Gradient-2",
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUIThemeNamedColorGradientRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 0,
+            "properties" : null,
+            "sourceDataLength" : 322,
+            "subtype" : 0,
+            "type" : 1021,
+            "utiType" : ""
+          },
+          "renditionName" : "AppIcon-weather_Assets\/Gradient-2",
+          "scale" : 1
+        },
+        {
+          "appearance" : "UIAppearanceDark",
+          "appearanceIdentifier" : 1,
+          "blendMode" : 0,
+          "blurStrength" : 0,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "001_AppIcon-weather_Assets_weather-moon.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : null,
+              "displayGamut" : 0,
+              "fillName" : "AppIcon-weather_Assets\/Gradient-5",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : {
+                "colors" : [
+                  {
+                    "colorSpace" : "kCGColorSpaceDisplayP3",
+                    "components" : [
+                      0.99599999189376831,
+                      0.98400002717971802,
+                      0.88999998569488525,
+                      1
+                    ]
+                  },
+                  {
+                    "colorSpace" : "kCGColorSpaceSRGB",
+                    "components" : [
+                      0.92500001192092896,
+                      0.81199997663497925,
+                      0.59200000762939453,
+                      1
+                    ]
+                  }
+                ],
+                "end" : {
+                  "x" : 0.5,
+                  "y" : 1
+                },
+                "start" : {
+                  "x" : 0.5,
+                  "y" : 0
+                },
+                "stops" : [
+                  0,
+                  1
+                ],
+                "type" : 1
+              },
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "AppIcon-weather_Assets\/weather-moon",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 845,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            },
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "002_AppIcon-weather_Assets_weather-cloud.svg",
+              "blendMode" : 5,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : null,
+              "displayGamut" : 0,
+              "fillName" : "AppIcon-weather_Assets\/Gradient-3",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : {
+                "colors" : [
+                  {
+                    "colorSpace" : "kCGColorSpaceDisplayP3",
+                    "components" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "colorSpace" : "kCGColorSpaceSRGB",
+                    "components" : [
+                      0.81199997663497925,
+                      0.82400000095367432,
+                      0.94099998474121094,
+                      1
+                    ]
+                  }
+                ],
+                "end" : {
+                  "x" : 0.5,
+                  "y" : 1
+                },
+                "start" : {
+                  "x" : 0.5,
+                  "y" : 0
+                },
+                "stops" : [
+                  0,
+                  1
+                ],
+                "type" : 1
+              },
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "AppIcon-weather_Assets\/weather-cloud",
+              "opacity" : 0.95999997854232788,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 726,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            }
+          ],
+          "name" : "AppIcon-weather\/Group",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 540,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0.5,
+          "shadowStyle" : 3,
+          "specularPlacement" : 0,
+          "translucency" : 0.40000000596046448
+        }
+      ],
+      "name" : "AppIcon-weather",
+      "renderingProperties" : null,
+      "rendition" : {
+        "blendMode" : 0,
+        "class" : "_CUILayerStackRendition",
+        "dataLength" : 0,
+        "isOpaque" : false,
+        "isTintable" : false,
+        "isVectorBased" : false,
+        "objectVersion" : 0,
+        "opacity" : 1,
+        "properties" : null,
+        "sourceDataLength" : 510,
+        "subtype" : 0,
+        "type" : 1019,
+        "utiType" : "public.layeredimage"
+      },
+      "renditionName" : "AppIcon-weather.iconstack",
+      "scale" : 1,
+      "size" : {
+        "height" : 1024,
+        "width" : 1024
+      },
+      "sourceObjectVersion" : 0
+    },
+    "UIAppearanceLight" : {
+      "appearance" : "UIAppearanceLight",
+      "appearanceIdentifier" : 4,
+      "catalogAppearanceName" : "UIAppearanceLight",
+      "class" : "CUINamedIconLayerStack",
+      "dataRepresentationFile" : "AppIcon-weather__UIAppearanceLight.dataRep",
+      "displayGamut" : 0,
+      "idiom" : 0,
+      "layers" : [
+        {
+          "appearance" : "UIAppearanceAny",
+          "appearanceIdentifier" : 0,
+          "class" : "CUINamedGradient",
+          "displayGamut" : 0,
+          "gradient" : {
+            "colors" : [
+              {
+                "colorSpace" : "kCGColorSpaceDisplayP3",
+                "components" : [
+                  0.054999999701976776,
+                  0.125,
+                  0.36899998784065247,
+                  1
+                ]
+              },
+              {
+                "colorSpace" : "kCGColorSpaceSRGB",
+                "components" : [
+                  0.58799999952316284,
+                  0.3919999897480011,
+                  1,
+                  1
+                ]
+              }
+            ],
+            "end" : {
+              "x" : 0.5,
+              "y" : 1
+            },
+            "start" : {
+              "x" : 0.5,
+              "y" : 0
+            },
+            "stops" : [
+              0,
+              1
+            ],
+            "type" : 1
+          },
+          "idiom" : 0,
+          "name" : "AppIcon-weather_Assets\/Gradient-1",
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUIThemeNamedColorGradientRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 0,
+            "properties" : null,
+            "sourceDataLength" : 322,
+            "subtype" : 0,
+            "type" : 1021,
+            "utiType" : ""
+          },
+          "renditionName" : "AppIcon-weather_Assets\/Gradient-1",
+          "scale" : 1
+        },
+        {
+          "appearance" : "UIAppearanceLight",
+          "appearanceIdentifier" : 4,
+          "blendMode" : 0,
+          "blurStrength" : 0,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "001_AppIcon-weather_Assets_weather-moon.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : null,
+              "displayGamut" : 0,
+              "fillName" : "AppIcon-weather_Assets\/Gradient-5",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : {
+                "colors" : [
+                  {
+                    "colorSpace" : "kCGColorSpaceDisplayP3",
+                    "components" : [
+                      0.99599999189376831,
+                      0.98400002717971802,
+                      0.88999998569488525,
+                      1
+                    ]
+                  },
+                  {
+                    "colorSpace" : "kCGColorSpaceSRGB",
+                    "components" : [
+                      0.92500001192092896,
+                      0.81199997663497925,
+                      0.59200000762939453,
+                      1
+                    ]
+                  }
+                ],
+                "end" : {
+                  "x" : 0.5,
+                  "y" : 1
+                },
+                "start" : {
+                  "x" : 0.5,
+                  "y" : 0
+                },
+                "stops" : [
+                  0,
+                  1
+                ],
+                "type" : 1
+              },
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "AppIcon-weather_Assets\/weather-moon",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 845,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            },
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "002_AppIcon-weather_Assets_weather-cloud.svg",
+              "blendMode" : 5,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : null,
+              "displayGamut" : 0,
+              "fillName" : "AppIcon-weather_Assets\/Gradient-3",
+              "frame" : {
+                "origin" : {
+                  "x" : 0,
+                  "y" : 0
+                },
+                "size" : {
+                  "height" : 1024,
+                  "width" : 1024
+                }
+              },
+              "gradient" : {
+                "colors" : [
+                  {
+                    "colorSpace" : "kCGColorSpaceDisplayP3",
+                    "components" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "colorSpace" : "kCGColorSpaceSRGB",
+                    "components" : [
+                      0.81199997663497925,
+                      0.82400000095367432,
+                      0.94099998474121094,
+                      1
+                    ]
+                  }
+                ],
+                "end" : {
+                  "x" : 0.5,
+                  "y" : 1
+                },
+                "start" : {
+                  "x" : 0.5,
+                  "y" : 0
+                },
+                "stops" : [
+                  0,
+                  1
+                ],
+                "type" : 1
+              },
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 1024,
+                "width" : 1024
+              },
+              "name" : "AppIcon-weather_Assets\/weather-cloud",
+              "opacity" : 0.95999997854232788,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 726,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            }
+          ],
+          "name" : "AppIcon-weather\/Group",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 540,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0.5,
+          "shadowStyle" : 3,
+          "specularPlacement" : 0,
+          "translucency" : 0.40000000596046448
+        }
+      ],
+      "name" : "AppIcon-weather",
+      "renderingProperties" : null,
+      "rendition" : {
+        "blendMode" : 0,
+        "class" : "_CUILayerStackRendition",
+        "dataLength" : 0,
+        "isOpaque" : false,
+        "isTintable" : false,
+        "isVectorBased" : false,
+        "objectVersion" : 0,
+        "opacity" : 1,
+        "properties" : null,
+        "sourceDataLength" : 510,
+        "subtype" : 0,
+        "type" : 1019,
+        "utiType" : "public.layeredimage"
+      },
+      "renditionName" : "AppIcon-weather.iconstack",
+      "scale" : 1,
+      "size" : {
+        "height" : 1024,
+        "width" : 1024
+      },
+      "sourceObjectVersion" : 0
+    }
+  },
+  "formatVersion" : 1,
+  "source" : {
+    "assetName" : "AppIcon-weather",
+    "catalog" : "Signal.car",
+    "extractor" : "recompose extract (Apple CoreUI runtime)"
+  }
+}

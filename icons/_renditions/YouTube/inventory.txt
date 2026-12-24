@@ -1,0 +1,11 @@
+icons/_renditions/YouTube/logo_youtube_2024_q4_color__logo_youtube_2024_q4_color_1024pt_1x.png|1024|1024|1.0|1.0|1.0|1.0|0.0
+icons/_renditions/YouTube/logo_youtube_2024_q4_color__logo_youtube_2024_q4_color_29pt_1x.png|29|29|1.0|1.0|1.0|1.0|0.0
+icons/_renditions/YouTube/logo_youtube_2024_q4_color__logo_youtube_2024_q4_color_29pt_2x.png|58|58|1.0|1.0|1.0|1.0|0.0
+icons/_renditions/YouTube/logo_youtube_2024_q4_color__logo_youtube_2024_q4_color_29pt_3x.png|87|87|1.0|1.0|1.0|1.0|0.0
+icons/_renditions/YouTube/logo_youtube_2024_q4_color__logo_youtube_2024_q4_color_40pt_1x.png|40|40|1.0|1.0|1.0|1.0|0.0
+icons/_renditions/YouTube/logo_youtube_2024_q4_color__logo_youtube_2024_q4_color_40pt_2x.png|80|80|1.0|1.0|1.0|1.0|0.0
+icons/_renditions/YouTube/logo_youtube_2024_q4_color__logo_youtube_2024_q4_color_40pt_3x.png|120|120|1.0|1.0|1.0|1.0|0.0
+icons/_renditions/YouTube/logo_youtube_2024_q4_color__logo_youtube_2024_q4_color_60pt_2x.png|120|120|1.0|1.0|1.0|1.0|0.0
+icons/_renditions/YouTube/logo_youtube_2024_q4_color__logo_youtube_2024_q4_color_60pt_3x.png|180|180|1.0|1.0|1.0|1.0|0.0
+icons/_renditions/YouTube/logo_youtube_2024_q4_color__logo_youtube_2024_q4_color_76pt_2x.png|152|152|1.0|1.0|1.0|1.0|0.0
+icons/_renditions/YouTube/logo_youtube_2024_q4_color__logo_youtube_2024_q4_color_83.5pt_2x.png|167|167|1.0|1.0|1.0|1.0|0.0

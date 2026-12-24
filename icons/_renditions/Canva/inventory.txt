@@ -1,0 +1,32 @@
+icons/_renditions/Canva/AppIcon__iOS 1024pt [Tinted].png|1024|1024|0.0|0.0|0.0|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 1024pt.png|1024|1024|0.4549019607843137|0.13333333333333333|0.9529411764705882|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 20pt [Tinted]@2x.png|40|40|0.0|0.0|0.0|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 20pt [Tinted]@3x.png|60|60|0.0|0.0|0.0|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 20pt@2x.png|40|40|0.3686274509803922|0.2196078431372549|0.9686274509803922|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 20pt@3x.png|60|60|0.3686274509803922|0.21568627450980393|0.9686274509803922|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 29pt [Tinted]@2x.png|58|58|0.0|0.0|0.0|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 29pt [Tinted]@3x.png|87|87|0.0|0.0|0.0|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 29pt@2x.png|58|58|0.3686274509803922|0.21568627450980393|0.9686274509803922|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 29pt@3x.png|87|87|0.37254901960784315|0.21176470588235294|0.9686274509803922|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 38pt [Tinted]@2x.png|76|76|0.0|0.0|0.0|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 38pt [Tinted]@3x.png|114|114|0.0|0.0|0.0|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 38pt@2x.png|76|76|0.4549019607843137|0.13333333333333333|0.9529411764705882|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 38pt@3x.png|114|114|0.4549019607843137|0.13333333333333333|0.9529411764705882|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 40pt [Tinted]@2x.png|80|80|0.0|0.0|0.0|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 40pt [Tinted]@3x.png|120|120|0.0|0.0|0.0|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 40pt@2x.png|80|80|0.4588235294117647|0.13333333333333333|0.9529411764705882|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 40pt@3x.png|120|120|0.4549019607843137|0.13333333333333333|0.9529411764705882|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 60pt [Tinted]@2x.png|120|120|0.0|0.0|0.0|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 60pt [Tinted]@3x.png|180|180|0.0|0.0|0.0|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 60pt@2x.png|120|120|0.4549019607843137|0.13333333333333333|0.9529411764705882|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 60pt@3x.png|180|180|0.4549019607843137|0.13333333333333333|0.9529411764705882|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 64pt [Tinted]@2x.png|128|128|0.0|0.0|0.0|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 64pt [Tinted]@3x.png|192|192|0.0|0.0|0.0|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 64pt@2x.png|128|128|0.4549019607843137|0.13333333333333333|0.9529411764705882|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 64pt@3x.png|192|192|0.4588235294117647|0.13333333333333333|0.9529411764705882|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 68pt [Tinted]@2x.png|136|136|0.0|0.0|0.0|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 68pt@2x.png|136|136|0.4588235294117647|0.13333333333333333|0.9529411764705882|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 76pt [Tinted]@2x.png|152|152|0.0|0.0|0.0|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 76pt@2x.png|152|152|0.4549019607843137|0.13333333333333333|0.9529411764705882|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 83.5pt [Tinted]@2x.png|167|167|0.0|0.0|0.0|1.0|0.0
+icons/_renditions/Canva/AppIcon__iOS 83.5pt@2x.png|167|167|0.4549019607843137|0.13333333333333333|0.9529411764705882|1.0|0.0

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Generator: Apple Native CoreSVG 362-->
+<!DOCTYPE svg
+PUBLIC "-//W3C//DTD SVG 1.1//EN"
+       "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024">
+ <defs>
+  <linearGradient id="paint0_linear_947_9988" x1="972.026" y1="489.496" x2="619.634" y2="317.252" gradientUnits="userSpaceOnUse">
+   <stop offset="0.216532" stop-color="#ca59f7" stop-opacity="1"/>
+   <stop offset="0.888362" stop-color="#691a90" stop-opacity="1"/>
+  </linearGradient>
+ </defs>
+ <path d="M845.492 571.993C845.492 609.78 814.86 640.412 777.073 640.412H534.154C571.941 640.412 602.573 609.78 602.573 571.993V423.191C602.573 385.405 633.206 354.772 670.992 354.772H778.062C811.878 354.772 839.963 330.239 845.492 298V571.993Z" fill="url(#paint0_linear_947_9988)"/>
+</svg>

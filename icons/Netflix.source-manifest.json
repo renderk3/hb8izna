@@ -1,0 +1,1072 @@
+{
+  "appearances" : {
+    "ISAppearanceTintable" : {
+      "appearance" : "ISAppearanceTintable",
+      "appearanceIdentifier" : 10,
+      "catalogAppearanceName" : "ISAppearanceTintable",
+      "class" : "CUINamedIconLayerStack",
+      "dataRepresentationFile" : "AppIcon__ISAppearanceTintable.dataRep",
+      "displayGamut" : 0,
+      "idiom" : 0,
+      "layers" : [
+        {
+          "appearance" : "UIAppearanceAny",
+          "appearanceIdentifier" : 0,
+          "class" : "CUINamedColor",
+          "color" : {
+            "colorSpace" : "kCGColorSpaceDisplayP3",
+            "components" : [
+              0.043000001460313797,
+              0.043000001460313797,
+              0.043000001460313797,
+              1
+            ]
+          },
+          "displayGamut" : 0,
+          "idiom" : 0,
+          "name" : "AppIcon_Assets\/Color-2",
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUIThemeColorRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 0,
+            "properties" : null,
+            "sourceDataLength" : 260,
+            "subtype" : 0,
+            "type" : 1009,
+            "utiType" : ""
+          },
+          "renditionName" : "AppIcon_Assets\/Color-2",
+          "scale" : 1,
+          "substituteWithSystemColor" : false,
+          "systemColorName" : ""
+        },
+        {
+          "appearance" : "ISAppearanceTintable",
+          "appearanceIdentifier" : 10,
+          "blendMode" : 0,
+          "blurStrength" : 0,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "001_AppIcon_Assets_bottom-layer.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : {
+                "colorSpace" : "kCGColorSpaceSRGB",
+                "components" : [
+                  0.83899998664855957,
+                  0.83700001239776611,
+                  0.83700001239776611,
+                  1
+                ]
+              },
+              "displayGamut" : 0,
+              "fillName" : "AppIcon_Assets\/Color-6",
+              "frame" : {
+                "origin" : {
+                  "x" : 317,
+                  "y" : 159
+                },
+                "size" : {
+                  "height" : 706,
+                  "width" : 388
+                }
+              },
+              "gradient" : null,
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 400,
+                "width" : 220
+              },
+              "name" : "AppIcon_Assets\/bottom-layer",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 614,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            }
+          ],
+          "name" : "AppIcon\/Bottom",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 403,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0,
+          "shadowStyle" : 3,
+          "specularPlacement" : 0,
+          "translucency" : 0
+        },
+        {
+          "appearance" : "ISAppearanceTintable",
+          "appearanceIdentifier" : 10,
+          "blendMode" : 0,
+          "blurStrength" : 0,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : false,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "002_AppIcon_Assets_Shadow_Mid_Layer_4.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : null,
+              "displayGamut" : 0,
+              "fillName" : "",
+              "frame" : {
+                "origin" : {
+                  "x" : 315,
+                  "y" : 155
+                },
+                "size" : {
+                  "height" : 714,
+                  "width" : 393
+                }
+              },
+              "gradient" : null,
+              "hasLightingEffects" : false,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 400,
+                "width" : 220
+              },
+              "name" : "AppIcon_Assets\/Shadow Mid Layer 4",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 965,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            }
+          ],
+          "name" : "AppIcon\/Shadow",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 381,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0,
+          "shadowStyle" : 3,
+          "specularPlacement" : 0,
+          "translucency" : 0
+        },
+        {
+          "appearance" : "ISAppearanceTintable",
+          "appearanceIdentifier" : 10,
+          "blendMode" : 0,
+          "blurStrength" : 0.12999999523162842,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "003_AppIcon_Assets_top-layer.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : {
+                "colorSpace" : "kCGColorSpaceSRGB",
+                "components" : [
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "displayGamut" : 0,
+              "fillName" : "AppIcon_Assets\/Color-4",
+              "frame" : {
+                "origin" : {
+                  "x" : 317,
+                  "y" : 159
+                },
+                "size" : {
+                  "height" : 706,
+                  "width" : 388
+                }
+              },
+              "gradient" : null,
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 400,
+                "width" : 220
+              },
+              "name" : "AppIcon_Assets\/top-layer",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 467,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            }
+          ],
+          "name" : "AppIcon\/Top",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 403,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0,
+          "shadowStyle" : 2,
+          "specularPlacement" : 0,
+          "translucency" : 0
+        }
+      ],
+      "name" : "AppIcon",
+      "renderingProperties" : null,
+      "rendition" : {
+        "blendMode" : 0,
+        "class" : "_CUILayerStackRendition",
+        "dataLength" : 0,
+        "isOpaque" : false,
+        "isTintable" : false,
+        "isVectorBased" : false,
+        "objectVersion" : 0,
+        "opacity" : 1,
+        "properties" : null,
+        "sourceDataLength" : 696,
+        "subtype" : 0,
+        "type" : 1019,
+        "utiType" : "public.layeredimage"
+      },
+      "renditionName" : "AppIcon.iconstack",
+      "scale" : 1,
+      "size" : {
+        "height" : 1024,
+        "width" : 1024
+      },
+      "sourceObjectVersion" : 0
+    },
+    "UIAppearanceDark" : {
+      "appearance" : "UIAppearanceDark",
+      "appearanceIdentifier" : 1,
+      "catalogAppearanceName" : "UIAppearanceDark",
+      "class" : "CUINamedIconLayerStack",
+      "dataRepresentationFile" : "AppIcon__UIAppearanceDark.dataRep",
+      "displayGamut" : 0,
+      "idiom" : 0,
+      "layers" : [
+        {
+          "appearance" : "UIAppearanceAny",
+          "appearanceIdentifier" : 0,
+          "class" : "CUINamedColor",
+          "color" : {
+            "colorSpace" : "kCGColorSpaceDisplayP3",
+            "components" : [
+              0.043000001460313797,
+              0.043000001460313797,
+              0.043000001460313797,
+              1
+            ]
+          },
+          "displayGamut" : 0,
+          "idiom" : 0,
+          "name" : "AppIcon_Assets\/Color-2",
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUIThemeColorRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 0,
+            "properties" : null,
+            "sourceDataLength" : 260,
+            "subtype" : 0,
+            "type" : 1009,
+            "utiType" : ""
+          },
+          "renditionName" : "AppIcon_Assets\/Color-2",
+          "scale" : 1,
+          "substituteWithSystemColor" : false,
+          "systemColorName" : ""
+        },
+        {
+          "appearance" : "UIAppearanceDark",
+          "appearanceIdentifier" : 1,
+          "blendMode" : 0,
+          "blurStrength" : 0,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "001_AppIcon_Assets_bottom-layer.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : {
+                "colorSpace" : "kCGColorSpaceSRGB",
+                "components" : [
+                  0.69800001382827759,
+                  0.027000000700354576,
+                  0.063000001013278961,
+                  1
+                ]
+              },
+              "displayGamut" : 0,
+              "fillName" : "AppIcon_Assets\/Color-5",
+              "frame" : {
+                "origin" : {
+                  "x" : 317,
+                  "y" : 159
+                },
+                "size" : {
+                  "height" : 706,
+                  "width" : 388
+                }
+              },
+              "gradient" : null,
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 400,
+                "width" : 220
+              },
+              "name" : "AppIcon_Assets\/bottom-layer",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 614,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            }
+          ],
+          "name" : "AppIcon\/Bottom",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 403,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0,
+          "shadowStyle" : 3,
+          "specularPlacement" : 0,
+          "translucency" : 0
+        },
+        {
+          "appearance" : "UIAppearanceDark",
+          "appearanceIdentifier" : 1,
+          "blendMode" : 0,
+          "blurStrength" : 0,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : false,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "002_AppIcon_Assets_Shadow_Mid_Layer_4.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : null,
+              "displayGamut" : 0,
+              "fillName" : "",
+              "frame" : {
+                "origin" : {
+                  "x" : 315,
+                  "y" : 155
+                },
+                "size" : {
+                  "height" : 714,
+                  "width" : 393
+                }
+              },
+              "gradient" : null,
+              "hasLightingEffects" : false,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 400,
+                "width" : 220
+              },
+              "name" : "AppIcon_Assets\/Shadow Mid Layer 4",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 965,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            }
+          ],
+          "name" : "AppIcon\/Shadow",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 381,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0,
+          "shadowStyle" : 3,
+          "specularPlacement" : 0,
+          "translucency" : 0
+        },
+        {
+          "appearance" : "UIAppearanceDark",
+          "appearanceIdentifier" : 1,
+          "blendMode" : 0,
+          "blurStrength" : 0.12999999523162842,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "003_AppIcon_Assets_top-layer.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : {
+                "colorSpace" : "kCGColorSpaceSRGB",
+                "components" : [
+                  0.89800000190734863,
+                  0.035000000149011612,
+                  0.078000001609325409,
+                  1
+                ]
+              },
+              "displayGamut" : 0,
+              "fillName" : "AppIcon_Assets\/Color-3",
+              "frame" : {
+                "origin" : {
+                  "x" : 317,
+                  "y" : 159
+                },
+                "size" : {
+                  "height" : 706,
+                  "width" : 388
+                }
+              },
+              "gradient" : null,
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 400,
+                "width" : 220
+              },
+              "name" : "AppIcon_Assets\/top-layer",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 467,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            }
+          ],
+          "name" : "AppIcon\/Top",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 403,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0,
+          "shadowStyle" : 2,
+          "specularPlacement" : 0,
+          "translucency" : 0
+        }
+      ],
+      "name" : "AppIcon",
+      "renderingProperties" : null,
+      "rendition" : {
+        "blendMode" : 0,
+        "class" : "_CUILayerStackRendition",
+        "dataLength" : 0,
+        "isOpaque" : false,
+        "isTintable" : false,
+        "isVectorBased" : false,
+        "objectVersion" : 0,
+        "opacity" : 1,
+        "properties" : null,
+        "sourceDataLength" : 696,
+        "subtype" : 0,
+        "type" : 1019,
+        "utiType" : "public.layeredimage"
+      },
+      "renditionName" : "AppIcon.iconstack",
+      "scale" : 1,
+      "size" : {
+        "height" : 1024,
+        "width" : 1024
+      },
+      "sourceObjectVersion" : 0
+    },
+    "UIAppearanceLight" : {
+      "appearance" : "UIAppearanceLight",
+      "appearanceIdentifier" : 4,
+      "catalogAppearanceName" : "UIAppearanceLight",
+      "class" : "CUINamedIconLayerStack",
+      "dataRepresentationFile" : "AppIcon__UIAppearanceLight.dataRep",
+      "displayGamut" : 0,
+      "idiom" : 0,
+      "layers" : [
+        {
+          "appearance" : "UIAppearanceAny",
+          "appearanceIdentifier" : 0,
+          "class" : "CUINamedColor",
+          "color" : {
+            "colorSpace" : "kCGColorSpaceDisplayP3",
+            "components" : [
+              0.043000001460313797,
+              0.043000001460313797,
+              0.043000001460313797,
+              1
+            ]
+          },
+          "displayGamut" : 0,
+          "idiom" : 0,
+          "name" : "AppIcon_Assets\/Color-2",
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUIThemeColorRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 0,
+            "properties" : null,
+            "sourceDataLength" : 260,
+            "subtype" : 0,
+            "type" : 1009,
+            "utiType" : ""
+          },
+          "renditionName" : "AppIcon_Assets\/Color-2",
+          "scale" : 1,
+          "substituteWithSystemColor" : false,
+          "systemColorName" : ""
+        },
+        {
+          "appearance" : "UIAppearanceLight",
+          "appearanceIdentifier" : 4,
+          "blendMode" : 0,
+          "blurStrength" : 0,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "001_AppIcon_Assets_bottom-layer.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : {
+                "colorSpace" : "kCGColorSpaceSRGB",
+                "components" : [
+                  0.69800001382827759,
+                  0.027000000700354576,
+                  0.063000001013278961,
+                  1
+                ]
+              },
+              "displayGamut" : 0,
+              "fillName" : "AppIcon_Assets\/Color-5",
+              "frame" : {
+                "origin" : {
+                  "x" : 317,
+                  "y" : 159
+                },
+                "size" : {
+                  "height" : 706,
+                  "width" : 388
+                }
+              },
+              "gradient" : null,
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 400,
+                "width" : 220
+              },
+              "name" : "AppIcon_Assets\/bottom-layer",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 614,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            }
+          ],
+          "name" : "AppIcon\/Bottom",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 403,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0,
+          "shadowStyle" : 3,
+          "specularPlacement" : 0,
+          "translucency" : 0
+        },
+        {
+          "appearance" : "UIAppearanceLight",
+          "appearanceIdentifier" : 4,
+          "blendMode" : 0,
+          "blurStrength" : 0,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : false,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "002_AppIcon_Assets_Shadow_Mid_Layer_4.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : null,
+              "displayGamut" : 0,
+              "fillName" : "",
+              "frame" : {
+                "origin" : {
+                  "x" : 315,
+                  "y" : 155
+                },
+                "size" : {
+                  "height" : 714,
+                  "width" : 393
+                }
+              },
+              "gradient" : null,
+              "hasLightingEffects" : false,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 400,
+                "width" : 220
+              },
+              "name" : "AppIcon_Assets\/Shadow Mid Layer 4",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 965,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            }
+          ],
+          "name" : "AppIcon\/Shadow",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 381,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0,
+          "shadowStyle" : 3,
+          "specularPlacement" : 0,
+          "translucency" : 0
+        },
+        {
+          "appearance" : "UIAppearanceLight",
+          "appearanceIdentifier" : 4,
+          "blendMode" : 0,
+          "blurStrength" : 0.12999999523162842,
+          "class" : "CUINamedIconLayerGroup",
+          "color" : null,
+          "displayGamut" : 0,
+          "fillName" : "",
+          "gathersSpecularByElement" : true,
+          "gradient" : null,
+          "hasLightingEffects" : false,
+          "hasSpecular" : true,
+          "idiom" : 0,
+          "layers" : [
+            {
+              "appearance" : "UIAppearanceAny",
+              "appearanceIdentifier" : 0,
+              "assetFile" : "003_AppIcon_Assets_top-layer.svg",
+              "blendMode" : 0,
+              "blurStrength" : 0,
+              "class" : "CUINamedLayerVectorSVGImage",
+              "color" : {
+                "colorSpace" : "kCGColorSpaceSRGB",
+                "components" : [
+                  0.89800000190734863,
+                  0.035000000149011612,
+                  0.078000001609325409,
+                  1
+                ]
+              },
+              "displayGamut" : 0,
+              "fillName" : "AppIcon_Assets\/Color-3",
+              "frame" : {
+                "origin" : {
+                  "x" : 317,
+                  "y" : 159
+                },
+                "size" : {
+                  "height" : 706,
+                  "width" : 388
+                }
+              },
+              "gradient" : null,
+              "hasLightingEffects" : true,
+              "idiom" : 0,
+              "imageSize" : {
+                "height" : 400,
+                "width" : 220
+              },
+              "name" : "AppIcon_Assets\/top-layer",
+              "opacity" : 1,
+              "rendition" : {
+                "blendMode" : 0,
+                "class" : "_CUIThemeSVGRendition",
+                "dataLength" : 0,
+                "isOpaque" : false,
+                "isTintable" : false,
+                "isVectorBased" : true,
+                "objectVersion" : 0,
+                "opacity" : 1,
+                "properties" : null,
+                "sourceDataLength" : 467,
+                "subtype" : 0,
+                "type" : 9,
+                "utiType" : ""
+              },
+              "renditionName" : "image.svg",
+              "scale" : 1
+            }
+          ],
+          "name" : "AppIcon\/Top",
+          "opacity" : 1,
+          "refractionHeight" : 0,
+          "refractionStrength" : 0,
+          "rendition" : {
+            "blendMode" : 0,
+            "class" : "_CUILayerGroupRendition",
+            "dataLength" : 0,
+            "isOpaque" : false,
+            "isTintable" : false,
+            "isVectorBased" : false,
+            "objectVersion" : 0,
+            "opacity" : 1,
+            "properties" : null,
+            "sourceDataLength" : 403,
+            "subtype" : 0,
+            "type" : 1020,
+            "utiType" : ""
+          },
+          "renditionName" : "IconGroup",
+          "scale" : 1,
+          "shadowOpacity" : 0,
+          "shadowStyle" : 2,
+          "specularPlacement" : 0,
+          "translucency" : 0
+        }
+      ],
+      "name" : "AppIcon",
+      "renderingProperties" : null,
+      "rendition" : {
+        "blendMode" : 0,
+        "class" : "_CUILayerStackRendition",
+        "dataLength" : 0,
+        "isOpaque" : false,
+        "isTintable" : false,
+        "isVectorBased" : false,
+        "objectVersion" : 0,
+        "opacity" : 1,
+        "properties" : null,
+        "sourceDataLength" : 696,
+        "subtype" : 0,
+        "type" : 1019,
+        "utiType" : "public.layeredimage"
+      },
+      "renditionName" : "AppIcon.iconstack",
+      "scale" : 1,
+      "size" : {
+        "height" : 1024,
+        "width" : 1024
+      },
+      "sourceObjectVersion" : 0
+    }
+  },
+  "formatVersion" : 1,
+  "source" : {
+    "assetName" : "AppIcon",
+    "catalog" : "Netflix.car",
+    "extractor" : "recompose extract (Apple CoreUI runtime)"
+  }
+}

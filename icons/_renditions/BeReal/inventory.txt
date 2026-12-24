@@ -1,0 +1,8 @@
+icons/_renditions/BeReal/AppIcon__1024.png|1024|1024|0.0|0.0|0.0|1.0|0.0
+icons/_renditions/BeReal/AppIcon__120.png|120|120|0.0|0.0|0.0|1.0|0.0
+icons/_renditions/BeReal/AppIcon__180.png|180|180|0.0|0.0|0.0|1.0|0.0
+icons/_renditions/BeReal/AppIcon__40.png|40|40|0.0|0.0|0.0|1.0|0.0
+icons/_renditions/BeReal/AppIcon__58.png|58|58|0.0|0.0|0.0|1.0|0.0
+icons/_renditions/BeReal/AppIcon__60.png|60|60|0.0|0.0|0.0|1.0|0.0
+icons/_renditions/BeReal/AppIcon__80.png|80|80|0.0|0.0|0.0|1.0|0.0
+icons/_renditions/BeReal/AppIcon__87.png|87|87|0.0|0.0|0.0|1.0|0.0

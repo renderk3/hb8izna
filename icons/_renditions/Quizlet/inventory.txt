@@ -1,0 +1,16 @@
+icons/_renditions/Quizlet/AppIcon-production__icon-40.png|40|40|0.25882352941176473|0.3333333333333333|1.0|1.0|0.0
+icons/_renditions/Quizlet/AppIcon-production__icon-40@2x.png|80|80|0.25882352941176473|0.3333333333333333|1.0|1.0|0.0
+icons/_renditions/Quizlet/AppIcon-production__icon-40@3x.png|120|120|0.25882352941176473|0.3333333333333333|1.0|1.0|0.0
+icons/_renditions/Quizlet/AppIcon-production__icon-60@2x.png|120|120|0.25882352941176473|0.3333333333333333|1.0|1.0|0.0
+icons/_renditions/Quizlet/AppIcon-production__icon-60@3x.png|180|180|0.25882352941176473|0.3333333333333333|1.0|1.0|0.0
+icons/_renditions/Quizlet/AppIcon-production__icon-76.png|76|76|0.25882352941176473|0.3333333333333333|1.0|1.0|0.0
+icons/_renditions/Quizlet/AppIcon-production__icon-76@2x.png|152|152|0.25882352941176473|0.3333333333333333|1.0|1.0|0.0
+icons/_renditions/Quizlet/AppIcon-production__icon-83.5@2x.png|167|167|0.25882352941176473|0.3333333333333333|1.0|1.0|0.0
+icons/_renditions/Quizlet/AppIcon-production__icon-small.png|29|29|0.25882352941176473|0.3333333333333333|1.0|1.0|0.0
+icons/_renditions/Quizlet/AppIcon-production__icon-small@2x.png|58|58|0.25882352941176473|0.3333333333333333|1.0|1.0|0.0
+icons/_renditions/Quizlet/AppIcon-production__icon-small@3x.png|87|87|0.25882352941176473|0.3333333333333333|1.0|1.0|0.0
+icons/_renditions/Quizlet/AppIcon-production__ios-marketing.png|1024|1024|0.25882352941176473|0.3333333333333333|1.0|1.0|0.0
+icons/_renditions/Quizlet/AppIcon-production__notification-icon@2x.png|40|40|0.25882352941176473|0.3333333333333333|1.0|1.0|0.0
+icons/_renditions/Quizlet/AppIcon-production__notification-icon@3x.png|60|60|0.25882352941176473|0.3333333333333333|1.0|1.0|0.0
+icons/_renditions/Quizlet/AppIcon-production__notification-icon~ipad.png|20|20|0.25882352941176473|0.3333333333333333|1.0|1.0|0.0
+icons/_renditions/Quizlet/AppIcon-production__notification-icon~ipad@2x.png|40|40|0.25882352941176473|0.3333333333333333|1.0|1.0|0.0

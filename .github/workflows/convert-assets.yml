@@ -4,12 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       source:
-        description: 'What to convert: a .car or .ipa (repo path or https URL), or a folder of .car files'
+        description: 'What to convert: a .car or .ipa (repo path or https URL), a folder of them, or a .txt file listing paths/URLs (one per line)'
         required: true
         default: 'cars'
         type: string
       name:
-        description: 'Output name for a single .car/.ipa (default: the file name)'
+        description: 'Output name when converting exactly one file (default: the file name)'
         required: false
         default: ''
         type: string
@@ -96,59 +96,81 @@ jobs:
       - name: Stage input
         shell: bash
         run: |
-          set -euo pipefail
+          set -uo pipefail
           SRC="${SOURCE%/}"
           [ -n "$SRC" ] || { echo "::error::source is empty"; exit 1; }
           STAGE="$RUNNER_TEMP/input"
-          rm -rf "$STAGE"; mkdir -p "$STAGE"
+          ITEMS="$RUNNER_TEMP/items.txt"
+          rm -rf "$STAGE"; mkdir -p "$STAGE"; : > "$ITEMS"
 
-          if [[ ! "$SRC" =~ ^https?:// ]] && [ -d "$SRC" ]; then
-            echo "Mode: BATCH ($SRC)"
-            echo "INPUT_DIR=$SRC" >> "$GITHUB_ENV"
-            echo "SINGLE_MODE=0"  >> "$GITHUB_ENV"
-            exit 0
-          fi
-
+          # What did we get? a folder, a .txt list, or one file/URL
           if [[ "$SRC" =~ ^https?:// ]]; then
-            FILE="$RUNNER_TEMP/download.bin"
-            echo "Downloading $SRC"
-            curl -fL --retry 3 -o "$FILE" "$SRC"
-            BASE="$(basename "${SRC%%\?*}")"
+            echo "$SRC" > "$ITEMS"
+          elif [ -d "$SRC" ]; then
+            find "$SRC" -maxdepth 2 -type f \( -iname '*.ipa' -o -iname '*.car' \) | sort > "$ITEMS"
+          elif [ -f "$SRC" ] && [[ "$SRC" == *.txt ]]; then
+            sed 's/^[[:space:]]*//; s/[[:space:]]*$//' "$SRC" | grep -v '^#' | grep -v '^$' > "$ITEMS" || true
           else
-            [ -f "$SRC" ] || { echo "::error::Not found in repo: $SRC"; exit 1; }
-            FILE="$SRC"
-            BASE="$(basename "$SRC")"
+            echo "$SRC" > "$ITEMS"
           fi
+          COUNT="$(wc -l < "$ITEMS" | tr -d ' ')"
+          [ "$COUNT" -gt 0 ] || { echo "::error::Nothing to convert in: $SRC"; exit 1; }
+          echo "Items to stage: $COUNT"
 
-          STEM="${NAME_INPUT:-${BASE%.*}}"
-          SAFE="$(printf '%s' "$STEM" | sed 's/[^A-Za-z0-9._-]/_/g')"
-          [ -n "$SAFE" ] || SAFE="app"
-
-          # An .ipa is a zip; an Assets.car is not. Detect by content, not by extension.
-          if [ "$(head -c 2 "$FILE")" = "PK" ]; then
-            echo "Mode: SINGLE IPA -> $SAFE"
-            EX="$RUNNER_TEMP/ipa-extract"
-            rm -rf "$EX"; mkdir -p "$EX"
-            unzip -q -o "$FILE" 'Payload/*/Assets.car' 'Payload/*/Info.plist' -d "$EX" || true
-            CAR="$(find "$EX/Payload" -maxdepth 2 -name Assets.car -type f 2>/dev/null | head -n 1)"
-            [ -n "$CAR" ] || { echo "::error::No top-level Assets.car in this IPA."; exit 1; }
-            cp "$CAR" "$STAGE/$SAFE.car"
-            # The app's primary icon name tells us which icon set is the real one.
-            PLIST="$(find "$EX/Payload" -maxdepth 2 -name Info.plist -type f 2>/dev/null | head -n 1)"
-            if [ -n "$PLIST" ]; then
-              PRIMARY="$(plutil -extract CFBundleIcons.CFBundlePrimaryIcon.CFBundleIconName raw -o - "$PLIST" 2>/dev/null || true)"
-              if [ -n "$PRIMARY" ]; then
-                echo "Primary icon from Info.plist: $PRIMARY"
-                echo "IPA_PRIMARY_ICON=$PRIMARY" >> "$GITHUB_ENV"
-              fi
+          # Stages one .car or .ipa as $STAGE/<name>.car (+ <name>.primary = the app's primary icon name).
+          stage_one() {
+            local item="$1" file base stem safe orig n ex car plist primary=""
+            if [[ "$item" =~ ^https?:// ]]; then
+              file="$RUNNER_TEMP/download.bin"; rm -f "$file"
+              echo "Downloading $item"
+              curl -fL --retry 3 -sS -o "$file" "$item" || { echo "::warning::Download failed: $item"; return 1; }
+              base="$(basename "${item%%\?*}")"
+            else
+              [ -f "$item" ] || { echo "::warning::Not found in repo: $item"; return 1; }
+              file="$item"; base="$(basename "$item")"
             fi
-          else
-            echo "Mode: SINGLE CATALOG -> $SAFE"
-            cp "$FILE" "$STAGE/$SAFE.car"
-          fi
 
+            if [ "$COUNT" -eq 1 ] && [ -n "${NAME_INPUT:-}" ]; then stem="$NAME_INPUT"; else stem="${base%.*}"; fi
+            safe="$(printf '%s' "$stem" | sed 's/[^A-Za-z0-9._-]/_/g')"; [ -n "$safe" ] || safe="app"
+            orig="$safe"; n=2
+            while [ -e "$STAGE/$safe.car" ]; do safe="${orig}-$n"; n=$((n + 1)); done
+
+            # An .ipa is a zip; an Assets.car is not. Detect by content, not by extension.
+            if [ "$(head -c 2 "$file")" = "PK" ]; then
+              ex="$RUNNER_TEMP/ipa-extract"; rm -rf "$ex"; mkdir -p "$ex"
+              unzip -q -o "$file" 'Payload/*/Assets.car' 'Payload/*/Info.plist' -d "$ex" 2>/dev/null || true
+              car="$(find "$ex/Payload" -maxdepth 2 -name Assets.car -type f 2>/dev/null | head -n 1)"
+              [ -n "$car" ] || { echo "::warning::No top-level Assets.car in IPA: $item"; return 1; }
+              cp "$car" "$STAGE/$safe.car"
+              # The app's primary icon name tells us which icon set is the real one.
+              plist="$(find "$ex/Payload" -maxdepth 2 -name Info.plist -type f 2>/dev/null | head -n 1)"
+              if [ -n "$plist" ]; then
+                primary="$(plutil -extract CFBundleIcons.CFBundlePrimaryIcon.CFBundleIconName raw -o - "$plist" 2>/dev/null || true)"
+                [ -n "$primary" ] && printf '%s' "$primary" > "$STAGE/$safe.primary"
+              fi
+              echo "Staged IPA     -> $safe${primary:+  (primary icon: $primary)}"
+            else
+              cp "$file" "$STAGE/$safe.car"
+              # A <name>.primary file next to the .car (made by extract_icons.py) names the primary icon set.
+              if [[ ! "$item" =~ ^https?:// ]] && [ -f "${item%.*}.primary" ]; then
+                primary="$(cat "${item%.*}.primary")"
+                [ -n "$primary" ] && printf '%s' "$primary" > "$STAGE/$safe.primary"
+              fi
+              echo "Staged catalog -> $safe${primary:+  (primary icon: $primary)}"
+            fi
+            [[ "$item" =~ ^https?:// ]] && rm -f "$file"
+            return 0
+          }
+
+          staged=0; stage_failed=0
+          while IFS= read -r item; do
+            [ -n "$item" ] || continue
+            if stage_one "$item"; then staged=$((staged + 1)); else stage_failed=$((stage_failed + 1)); fi
+          done < "$ITEMS"
+
+          echo "Staged: $staged   Could not stage: $stage_failed"
+          [ "$staged" -gt 0 ] || { echo "::error::Nothing could be staged."; exit 1; }
           echo "INPUT_DIR=$STAGE" >> "$GITHUB_ENV"
-          echo "SINGLE_MODE=1"    >> "$GITHUB_ENV"
 
       - name: Reconstruct .icon bundles
         shell: bash
@@ -164,10 +186,7 @@ jobs:
           esac
           mkdir -p "$OUTPUT_DIR"
 
-          # Batch mode starts clean; single mode never touches other icons.
-          if [ "${SINGLE_MODE:-0}" != "1" ]; then
-            find "$OUTPUT_DIR" -maxdepth 1 -type d -name '*.icon' -prune -exec rm -rf {} +
-          fi
+          # Existing icons are never wiped: only the ones converted in this run are replaced.
 
           # ---------------------------------------------------------------
           # Helper scripts (only used by the bitmap fallback, written once)
@@ -469,12 +488,12 @@ jobs:
             return 1
           }
 
-          # usage: make_bitmap_icon <car> <output> <recompose-list.json>
+          # usage: make_bitmap_icon <car> <output> <recompose-list.json> [primary-icon-name]
           make_bitmap_icon() {
-            local car="$1" output="$2" list="$3" set work rdir f flat
+            local car="$1" output="$2" list="$3" primary="${4:-}" set work rdir f flat
             ensure_fallback_tools || { echo "  Could not set up carfile / Pillow."; return 1; }
 
-            set="$(python3 "$RUNNER_TEMP/icon_sets.py" "$list" "$ICON_SET" "${IPA_PRIMARY_ICON:-}")" || return 1
+            set="$(python3 "$RUNNER_TEMP/icon_sets.py" "$list" "$ICON_SET" "$primary")" || return 1
             echo "  Extracting icon set '$set'"
             work="$(mktemp -d)"
             carfile -i "$set" -o "$work/out" "$car" || {
@@ -506,7 +525,7 @@ jobs:
           # ---------------------------------------------------------------
           # Main loop
           # ---------------------------------------------------------------
-          success=0; skipped=0; failed=0; fallback=0
+          success=0; skipped=0; failed=0; fallback=0; problems=""
 
           while IFS= read -r -d '' car; do
             safe="$(basename "$car" .car | sed 's/[^A-Za-z0-9._-]/_/g')"
@@ -526,7 +545,7 @@ jobs:
             list="$RUNNER_TEMP/recompose-list.json"; rm -f "$list"
             if ! "$RECOMPOSE_BIN" list "$car" --json > "$list"; then
               echo "SKIPPED: Recompose could not list this catalog."
-              skipped=$((skipped + 1)); continue
+              skipped=$((skipped + 1)); problems="$problems\n  skipped  $safe"; continue
             fi
             echo "---- recompose list ----"; cat "$list"; echo; echo "------------------------"
 
@@ -535,18 +554,19 @@ jobs:
             if [ -z "$stacks" ] \
                && python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("traditionalBitmapIcons") else 1)' "$list"; then
               echo "No layered stack, but a bitmap icon set exists. Building from bitmaps."
-              if make_bitmap_icon "$car" "$output" "$list"; then
+              primary=""; [ -f "${car%.car}.primary" ] && primary="$(cat "${car%.car}.primary")"
+              if make_bitmap_icon "$car" "$output" "$list" "$primary"; then
                 echo "SUCCESS (bitmap fallback): $car"
                 success=$((success + 1)); fallback=$((fallback + 1))
               else
-                echo "FAILED (bitmap fallback): $car"; failed=$((failed + 1))
+                echo "FAILED (bitmap fallback): $car"; failed=$((failed + 1)); problems="$problems\n  failed   $safe"
               fi
               continue
             fi
 
             if [ -z "$stacks" ]; then
               echo "SKIPPED: no stack entries (name + minimumGeneration) in the list output above."
-              skipped=$((skipped + 1)); continue
+              skipped=$((skipped + 1)); problems="$problems\n  skipped  $safe"; continue
             fi
 
             stack_count="$(printf '%s\n' "$stacks" | sed '/^$/d' | wc -l | tr -d ' ')"
@@ -559,7 +579,7 @@ jobs:
               if try_generations "$car" "$stack_output" "$stack"; then
                 echo "SUCCESS: $car / $stack"; success=$((success + 1))
               else
-                echo "FAILED: $car / $stack"; failed=$((failed + 1))
+                echo "FAILED: $car / $stack"; failed=$((failed + 1)); problems="$problems\n  failed   $safe / $stack"
               fi
             done <<< "$stacks"
           done < <(find "$INPUT_DIR" -type f -name '*.car' -print0 | sort -z)
@@ -577,6 +597,7 @@ jobs:
           echo "  Skipped:    $skipped"
           echo "  Failed:     $failed"
           echo "============================================================"
+          [ -z "$problems" ] || printf 'Needs attention:%b\n' "$problems"
 
           [ "$success" -gt 0 ] || { echo "No .icon bundles were generated."; exit 1; }
           [ "$bad" -eq 0 ] || exit 1

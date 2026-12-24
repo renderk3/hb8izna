@@ -1,8 +1,4 @@
 {
-  "features" : [
-    "refractivity",
-    "specular-location"
-  ],
   "fill-specializations" : [
     {
       "value" : {
@@ -56,11 +52,6 @@
           "value" : 0.5
         }
       ],
-      "refractivity" : {
-        "depth" : 0,
-        "enabled" : false,
-        "strength" : 0
-      },
       "shadow" : {
         "kind" : "layer-color",
         "opacity" : 0.5
@@ -86,11 +77,6 @@
       "lighting" : "individual",
       "name" : "Group 2",
       "opacity" : 1,
-      "refractivity" : {
-        "depth" : 0,
-        "enabled" : false,
-        "strength" : 0
-      },
       "shadow-specializations" : [
         {
           "value" : {
@@ -106,7 +92,6 @@
           }
         }
       ],
-      "specular" : "automatic",
       "translucency" : {
         "enabled" : true,
         "value" : 0.34999999403953552

@@ -1,8 +1,4 @@
 {
-  "features" : [
-    "refractivity",
-    "specular-location"
-  ],
   "fill-specializations" : [
     {
       "value" : {
@@ -36,16 +32,10 @@
       "lighting" : "individual",
       "name" : "Group",
       "opacity" : 1,
-      "refractivity" : {
-        "depth" : 0,
-        "enabled" : false,
-        "strength" : 0
-      },
       "shadow" : {
         "kind" : "neutral",
         "opacity" : 0.5
       },
-      "specular" : "automatic",
       "translucency" : {
         "enabled" : true,
         "value" : 0.5

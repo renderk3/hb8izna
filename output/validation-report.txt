@@ -1,0 +1,988 @@
+ictool validation
+=================
+Xcode 27.1
+Build version 27A9275
+ictool: /Applications/Xcode_27.1.app/Contents/Developer/../Applications/Icon Composer.app/Contents/Executables/ictool
+
+Acrobat  (icons/Acrobat.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Airbnb  (icons/Airbnb.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+AliExpress  (icons/AliExpress.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Amazon  (icons/Amazon.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+app  (icons/app.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+BandLab  (icons/BandLab.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+BeReal  (icons/BeReal.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Bluesky  (icons/Bluesky.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Booking.com  (icons/Booking.com.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Candy_Crush_Saga  (icons/Candy_Crush_Saga.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Canva  (icons/Canva.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+CapCut  (icons/CapCut.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+ChatGPT  (icons/ChatGPT.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Chrome  (icons/Chrome.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Clash_of_Clans  (icons/Clash_of_Clans.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Clash_Royale  (icons/Clash_Royale.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Classroom  (icons/Classroom.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Claude  (icons/Claude.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Clubhouse  (icons/Clubhouse.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Coursera  (icons/Coursera.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Crunchyroll  (icons/Crunchyroll.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+DeepSeek  (icons/DeepSeek.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Discord  (icons/Discord.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Disney  (icons/Disney.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Docs  (icons/Docs.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Drive  (icons/Drive.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Dropbox  (icons/Dropbox.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Duolingo  (icons/Duolingo.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Excel  (icons/Excel.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Facebook  (icons/Facebook.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Flow  (icons/Flow.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Free_Fire  (icons/Free_Fire.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Gemini  (icons/Gemini.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Genshin_Impact  (icons/Genshin_Impact.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Gmail  (icons/Gmail.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Google__AppIcon_01  (icons/Google__AppIcon_01.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Google__AppIcon_02  (icons/Google__AppIcon_02.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Google__AppIcon_03  (icons/Google__AppIcon_03.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Google__SuperG_ios26  (icons/Google__SuperG_ios26.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Google_Calendar  (icons/Google_Calendar.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Google_Keep  (icons/Google_Keep.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Google_Maps  (icons/Google_Maps.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+GooglePhotos  (icons/GooglePhotos.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Grab  (icons/Grab.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Grok  (icons/Grok.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+HBO_Max  (icons/HBO_Max.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Instagram  (icons/Instagram.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+KakaoTalk  (icons/KakaoTalk.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Lightroom  (icons/Lightroom.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+LINE  (icons/LINE.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+LinkedIn  (icons/LinkedIn.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Mastodon  (icons/Mastodon.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Messenger  (icons/Messenger.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Music  (icons/Music.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Netflix  (icons/Netflix.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Notion  (icons/Notion.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+OneDrive  (icons/OneDrive.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+OneNote  (icons/OneNote.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Outlook  (icons/Outlook.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Perplexity  (icons/Perplexity.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Photoshop  (icons/Photoshop.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Pinterest  (icons/Pinterest.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+PowerPoint  (icons/PowerPoint.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Prime_Video  (icons/Prime_Video.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+PUBG_MOBILE  (icons/PUBG_MOBILE.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+QQ  (icons/QQ.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Quizlet  (icons/Quizlet.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Reddit  (icons/Reddit.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Roblox  (icons/Roblox.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Sheets  (icons/Sheets.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+SHEIN  (icons/SHEIN.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Signal__AppIcon-bubbles  (icons/Signal__AppIcon-bubbles.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Signal__AppIcon-chat  (icons/Signal__AppIcon-chat.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Signal__AppIcon-color  (icons/Signal__AppIcon-color.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Signal__AppIcon-dark-variant  (icons/Signal__AppIcon-dark-variant.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Signal__AppIcon-dark  (icons/Signal__AppIcon-dark.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Signal__AppIcon-news  (icons/Signal__AppIcon-news.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Signal__AppIcon-notes  (icons/Signal__AppIcon-notes.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Signal__AppIcon-wave  (icons/Signal__AppIcon-wave.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Signal__AppIcon-weather  (icons/Signal__AppIcon-weather.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Signal__AppIcon-white  (icons/Signal__AppIcon-white.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Signal__AppIcon-yellow  (icons/Signal__AppIcon-yellow.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Signal__AppIcon  (icons/Signal__AppIcon.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Slack__aubergine-icon  (icons/Slack__aubergine-icon.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Slack__black-icon  (icons/Slack__black-icon.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Slack__slack_icon_prod  (icons/Slack__slack_icon_prod.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Slack__white-icon  (icons/Slack__white-icon.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Slides  (icons/Slides.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Snapchat  (icons/Snapchat.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Snapseed  (icons/Snapseed.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+SoundCloud  (icons/SoundCloud.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Spotify  (icons/Spotify.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Subway_Surf  (icons/Subway_Surf.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Teams  (icons/Teams.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Telegram  (icons/Telegram.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Threads  (icons/Threads.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Translate  (icons/Translate.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Tumblr  (icons/Tumblr.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Twitch  (icons/Twitch.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Uber  (icons/Uber.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Waze  (icons/Waze.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+WhatsApp  (icons/WhatsApp.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Word  (icons/Word.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+X  (icons/X.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+YouTube_Music  (icons/YouTube_Music.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+YouTube  (icons/YouTube.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+YT_Studio  (icons/YT_Studio.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Zalo  (icons/Zalo.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Zoom  (icons/Zoom.icon)
+  PASS  Default.png
+  PASS  Dark.png
+  PASS  TintedLight.png
+  PASS  TintedDark.png
+  PASS  ClearLight.png
+  PASS  ClearDark.png
+  RESULT: PASS
+
+Rendered: 654   Failed: 0

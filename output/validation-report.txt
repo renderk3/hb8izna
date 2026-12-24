@@ -481,15 +481,6 @@ Messenger  (icons/Messenger.icon)
   PASS  ClearDark.png
   RESULT: PASS
 
-Music  (icons/Music.icon)
-  PASS  Default.png
-  PASS  Dark.png
-  PASS  TintedLight.png
-  PASS  TintedDark.png
-  PASS  ClearLight.png
-  PASS  ClearDark.png
-  RESULT: PASS
-
 Netflix  (icons/Netflix.icon)
   PASS  Default.png
   PASS  Dark.png
@@ -985,4 +976,4 @@ Zoom  (icons/Zoom.icon)
   PASS  ClearDark.png
   RESULT: PASS
 
-Rendered: 654   Failed: 0
+Rendered: 648   Failed: 0

@@ -263,260 +263,243 @@ jobs:
           PY
 
           # Builds the .icon from the extracted renditions of ONE icon set.
-          #   Any    = opaque tile (Light)     -> background color + Light glyph colors
-          #   Dark   = glyph on transparent    -> Dark glyph
-          #   Tinted = grayscale, never used as a color source
-          # Light glyph = Any's pixels inside the Dark glyph's shape.
+          #   full-size bitmaps only; the app's own Dark artwork wins when it ships one;
+          #   otherwise the glyph is separated from a flat or gradient background and Dark is generated.
           cat > "$RUNNER_TEMP/build_icon.py" <<'PY'
-          import json, os, shutil, sys
-          from PIL import Image
+          import json, os, sys
+          import numpy as np
+          from PIL import Image, ImageDraw, ImageFilter
 
           rdir, out = sys.argv[1], sys.argv[2]
+          SIZE = 1024
 
-          # Segments a flat opaque tile (one background colour + glyph) into fill + glyph(s).
-          # Returns a dict, or None when the tile is not "uniform background + glyph" (gradients, artwork).
-          #   glyph : background keyed out, holes enclosed by the glyph kept (used when nothing is swapped)
-          #   swap  : Dark swaps colours (two-colour icon on a coloured background): the glyph shape is
-          #           recoloured with the background colour and every background-coloured hole is cut out.
-          #           cut = light glyph with holes cut, dark = the recoloured silhouette.
-          def key_out_background(path):
-              from collections import Counter, deque
-              im = Image.open(path).convert("RGB")
-              w, h = im.size
-              n = w * h
-              raw = im.tobytes()
-              data = list(zip(raw[0::3], raw[1::3], raw[2::3]))
+          # ---------- pick renditions: full size only (small legacy sizes are never used) ----------
+          def load():
+              found = {"any": [], "dark": []}
+              for fn in sorted(os.listdir(rdir)):
+                  low = fn.lower()
+                  if not low.endswith(".png") or "tint" in low:
+                      continue
+                  im = Image.open(os.path.join(rdir, fn)).convert("RGBA")
+                  found["dark" if "dark" in low else "any"].append((im.width, fn, im))
+              best = {k: max(v, key=lambda t: t[0]) if v else None for k, v in found.items()}
+              # Some apps ship the 1024px art only as a logo on transparency; the opaque tile is smaller.
+              best["logo"] = None
+              opaque = [t for t in found["any"] if t[0] >= 120 and t[2].getchannel("A").getextrema()[0] > 240]
+              if best["any"] and opaque and sum(best["any"][2].getchannel("A").histogram()[:13]) > 0.2 * best["any"][0] ** 2:
+                  best["logo"], best["any"] = best["any"], max(opaque, key=lambda t: t[0])
+              if not best["any"]:
+                  best["any"] = best["dark"]
+              if not best["any"]:
+                  sys.exit("no readable PNG renditions")
+              return best
 
-              b = max(2, w // 100)
-              ring = [data[y * w + x] for y in list(range(b)) + list(range(h - b, h)) for x in range(0, w, 3)]
-              ring += [data[y * w + x] for x in list(range(b)) + list(range(w - b, w)) for y in range(0, h, 3)]
-              med = tuple(sorted(c[i] for c in ring)[len(ring) // 2] for i in range(3))
+          def arr(im):
+              if im.size != (SIZE, SIZE):
+                  im = im.resize((SIZE, SIZE), Image.LANCZOS)
+              return np.asarray(im).astype(np.float32) / 255
 
-              def dist(p, q=med):
-                  return (((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2) / 3) ** 0.5 / 255
-              if sum(1 for c in ring if dist(c) < 0.04) / len(ring) < 0.97:
-                  print("  segmentation skipped: border is not one uniform colour (gradient or artwork)")
+          def img(rgb, a):
+              a = np.clip(a, 0, 1)
+              return Image.fromarray((np.dstack([np.clip(rgb, 0, 1), a]) * 255 + 0.5).astype(np.uint8), "RGBA")
+
+          def dist(a, b):
+              return np.sqrt(((a - b) ** 2).mean(axis=-1))
+
+          def border(x, w=10):
+              return np.concatenate([x[:w].reshape(-1, 3), x[-w:].reshape(-1, 3),
+                                     x[:, :w].reshape(-1, 3), x[:, -w:].reshape(-1, 3)])
+
+          def on_white_line(rgb, bg):
+              """How far each pixel is along background -> white, and how far off that line."""
+              v = 1 - bg
+              t = ((rgb - bg) * v).sum(-1) / np.maximum((v * v).sum(-1), 1e-6)
+              t = np.clip(t, 0, 1)
+              return t, dist(rgb, bg + v * t[..., None])
+
+          def coons(rgb):
+              """Smooth background estimated from the four edges (handles gradients)."""
+              u = np.linspace(0, 1, SIZE, dtype=np.float32)[None, :, None]
+              v = u.transpose(1, 0, 2)
+              top, bot, left, right = rgb[3], rgb[-4], rgb[:, 3], rgb[:, -4]
+              a = (1 - v) * top[None, :, :] + v * bot[None, :, :]
+              b = (1 - u) * left[:, None, :] + u * right[:, None, :]
+              c = ((1 - u) * (1 - v) * top[0] + u * (1 - v) * top[-1] + (1 - u) * v * bot[0] + u * v * bot[-1])
+              return np.clip(a + b - c, 0, 1)
+
+          def brightness(c):
+              """Perceived brightness (0..1): navy is dark, pure red is not."""
+              return np.sqrt((np.asarray(c) ** 2 * [0.299, 0.587, 0.114]).sum(-1))
+
+          def kind_of(c):
+              mx, mn = float(c.max()), float(c.min())
+              if mn >= 0.88: return "white"
+              if mx <= 0.16: return "black"
+              return "colored" if (mx - mn) / mx >= 0.25 else "neutral"
+
+          def background(rgb):
+              """-> (model 'solid'|'gradient', background array, representative colour) or None (artwork)."""
+              ring = border(rgb)
+              q, n = np.unique((ring * 31).round().astype(np.int16), axis=0, return_counts=True)
+              c = np.median(ring[dist(ring, q[n.argmax()] / 31) < 0.05], axis=0)
+              solid = np.broadcast_to(c, rgb.shape)
+              if (dist(ring, c) < 0.04).mean() >= 0.97:
+                  return "solid", solid, c
+              if kind_of(c) != "white":
+                  # a white shape that runs off the edge (e.g. a speech bubble)
+                  if (on_white_line(rgb, solid)[1] < 0.09).mean() >= 0.93:
+                      return "solid", solid, c
+                  g = coons(rgb)
+                  t, off = on_white_line(rgb, g)
+                  if (off < 0.07).mean() >= 0.97 and 0.01 < (t > 0.5).mean() < 0.6:
+                      return "gradient", g, np.median(ring, axis=0)
+              return None
+
+          def outside_of(near_bg):
+              """Background pixels connected to the edge (so holes enclosed by the glyph are not included)."""
+              m = Image.fromarray(np.pad(np.where(near_bg, 0, 255).astype(np.uint8), 1), "L").copy()
+              ImageDraw.floodfill(m, (0, 0), 128)
+              return np.asarray(m)[1:-1, 1:-1] == 128
+
+          def segment(rgb):
+              """Flat or gradient tile -> dict(light glyph, dark glyph, background), or None."""
+              found = background(rgb)
+              if not found:
                   return None
-
-              d = [dist(p) for p in data]
-              big = sorted(x for x in d if x > 0.10)
-              if len(big) < 0.005 * n:
-                  print("  segmentation skipped: nothing but background found")
+              model, bg, c = found
+              kind = kind_of(c)
+              d = dist(rgb, bg)
+              big = d[d > 0.10]
+              if big.size < 0.005 * d.size:
                   return None
-              D = max(big[int(len(big) * 0.9)], 0.2)
+              t, off = on_white_line(rgb, bg)
 
-              # --- palette: is the glyph a single colour? what kind of background is it on?
-              solid_px = [data[i] for i in range(n) if d[i] >= max(0.06, 0.6 * D)]
-              top = Counter((p[0] >> 4, p[1] >> 4, p[2] >> 4) for p in solid_px).most_common(1)[0][0]
-              members = [p for p in solid_px if (p[0] >> 4, p[1] >> 4, p[2] >> 4) == top]
-              G = tuple(sum(p[k] for p in members) / len(members) for k in range(3))
-              two_color = sum(1 for p in solid_px if dist(p, G) < 0.10) / len(solid_px) >= 0.92
-              r, g, bl = (c / 255 for c in med)
-              mx, mn = max(r, g, bl), min(r, g, bl)
-              if mn >= 0.90:
-                  kind = "white"
-              elif mx <= 0.15:
-                  kind = "black"
-              elif mx > 0 and (mx - mn) / mx >= 0.25:
-                  kind = "colored"
+              if kind in ("white", "black", "neutral"):
+                  # keep the glyph's own colours; holes enclosed by the glyph stay as they are
+                  D = max(float(np.percentile(big, 90)), 0.2)
+                  a = np.clip(d / D, 0, 1)
+                  col = np.clip(bg + (rgb - bg) / np.maximum(a, 1e-3)[..., None], 0, 1)
+                  outside = outside_of(d < 0.06)
+                  zone = np.asarray(Image.fromarray((outside * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7))) > 0
+                  a = np.where(zone, a, 1.0); col = np.where(zone[..., None], col, rgb)
+                  a = np.where(outside | (a < 0.02), 0, a)
+                  dark = col
+                  if kind == "white":
+                      # a black glyph would vanish on the dark background
+                      black = (col.max(-1) < 0.25) & (col.max(-1) - col.min(-1) < 0.08)
+                      if (black & (a > 0.5)).sum() > 0.5 * (a > 0.5).sum():
+                          dark = np.where(black[..., None], 1.0, col)
+                          print("  black glyph: turned white in Dark so it stays visible")
               else:
-                  kind = "neutral"
-              swap = two_color and kind == "colored"
-              print("  palette: %s on a %s background (%s) -> Dark %s" % (
-                  "two colours" if two_color else "more than two colours", kind, med,
-                  "swaps colours: glyph takes the background colour, holes are cut out" if swap
-                  else "keeps the glyph colours"))
-
-              # background = near-background pixels reachable from the border (enclosed holes stay glyph)
-              inR = bytearray(n)
-              dq = deque()
-              for x in range(w):
-                  for i in (x, (h - 1) * w + x):
-                      if d[i] < 0.06 and not inR[i]:
-                          inR[i] = 1; dq.append(i)
-              for y in range(h):
-                  for i in (y * w, y * w + w - 1):
-                      if d[i] < 0.06 and not inR[i]:
-                          inR[i] = 1; dq.append(i)
-              while dq:
-                  i = dq.popleft(); x = i % w
-                  for j in ((i - w) if i >= w else -1, (i + w) if i + w < n else -1,
-                            (i - 1) if x > 0 else -1, (i + 1) if x < w - 1 else -1):
-                      if j >= 0 and not inR[j] and d[j] < 0.06:
-                          inR[j] = 1; dq.append(j)
-
-              # 3 px edge zone around the background: antialiased pixels get partial alpha
-              inZ = bytearray(n)
-              frontier = [i for i in range(n) if inR[i] and (
-                  (i >= w and not inR[i - w]) or (i + w < n and not inR[i + w]) or
-                  (i % w > 0 and not inR[i - 1]) or (i % w < w - 1 and not inR[i + 1]))]
-              for _ in range(3):
-                  new = []
-                  for i in frontier:
-                      x = i % w
-                      for j in ((i - w) if i >= w else -1, (i + w) if i + w < n else -1,
-                                (x > 0) and i - 1 or -1, (x < w - 1) and i + 1 or -1):
-                          if j >= 0 and not inR[j] and not inZ[j]:
-                              inZ[j] = 1; new.append(j)
-                  frontier = new
-
-              def unmix(p, a):
-                  return tuple(max(0, min(255, round(med[k] + (p[k] - med[k]) / a))) for k in range(3))
-
-              out = bytearray()
-              solid = 0
-              for i in range(n):
-                  p = data[i]
-                  if inR[i]:
-                      out += bytes((p[0], p[1], p[2], 0))
-                  elif inZ[i]:
-                      a = min(1.0, d[i] / D)
-                      if a < 0.02:
-                          out += bytes((p[0], p[1], p[2], 0))
-                      else:
-                          c = unmix(p, a)
-                          out += bytes((c[0], c[1], c[2], round(a * 255)))
-                          solid += a > 0.5
+                  # coloured background: white parts become the background colour in Dark, holes are cut out
+                  white = off < 0.09
+                  if model == "gradient":
+                      white = np.ones_like(white)
+                  D = max(float(np.percentile(big, 90)), 0.2)
+                  # other colours are solid except in the antialiased rim next to the background
+                  near = np.asarray(Image.fromarray(((d < 0.06) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7))) > 0
+                  other = np.where(near, np.clip(d / D, 0, 1), 1.0)
+                  a = np.where(white, t, other)
+                  a = np.where(d < 0.035, 0, a)
+                  own = np.clip(bg + (rgb - bg) / np.maximum(a, 1e-3)[..., None], 0, 1)
+                  col = np.where(white[..., None], 1.0, np.where(near[..., None], own, rgb))
+                  # Dark: white and black parts take the background colour, other colours stay
+                  solid_px = a > 0.5
+                  blackish = (col.max(-1) < 0.25) & (col.max(-1) - col.min(-1) < 0.08)
+                  if (blackish & solid_px).sum() > 0.5 * solid_px.sum():
+                      swapped = blackish | (near & ~white)
                   else:
-                      out += bytes((p[0], p[1], p[2], 255)); solid += 1
-              if solid / n > 0.7:
-                  print("  segmentation skipped: the glyph covers most of the tile")
+                      swapped = white
+                  lum = float(brightness(bg[solid_px]).mean()) if solid_px.any() else 1.0
+                  if lum < 0.30:
+                      dark = col          # a very dark background colour would be invisible on the dark tile
+                  else:
+                      dark = np.where(swapped[..., None], bg, col)
+
+              cover = float((a > 0.5).mean())
+              if not 0.005 < cover < 0.7:
                   return None
-              res = dict(glyph=Image.frombytes("RGBA", (w, h), bytes(out)),
-                         bg=tuple(c / 255 for c in med), swap=swap, cut=None, dark=None)
+              print("  segmented: %s %s background, glyph covers %.0f%%" % (model, kind, 100 * cover))
+              return dict(model=model, bg=c, bgimg=bg, light=img(col, a), dark=img(dark, a))
 
-              if swap:
-                  # plain chroma key everywhere: every background-coloured pixel, holes included, goes transparent
-                  cut = bytearray()
-                  for i in range(n):
-                      p = data[i]
-                      if d[i] < 0.03:
-                          cut += bytes((p[0], p[1], p[2], 0))
-                      else:
-                          a = min(1.0, d[i] / D)
-                          c = unmix(p, a)
-                          cut += bytes((c[0], c[1], c[2], round(a * 255)))
-                  res["cut"] = Image.frombytes("RGBA", (w, h), bytes(cut))
-                  dark = Image.new("RGBA", (w, h), med + (0,))
-                  dark.putalpha(res["cut"].getchannel("A"))
-                  res["dark"] = dark
-              print("  segmented the tile: background %s, glyph covers %.0f%%" % (med, 100 * solid / n))
-              return res
+          # ---------- decide what goes in each appearance ----------
+          best = load()
+          any_fn, any_im = best["any"][1], best["any"][2]
+          any_a = arr(any_im)
+          opaque_any = (any_a[..., 3] < 0.05).mean() < 0.01
+          print("  Any:  %s (%dpx)" % (any_fn, any_im.width))
+          own_dark = None
+          if best["dark"] and best["dark"][1] != any_fn:
+              own_dark = arr(best["dark"][2])
+              print("  Dark: %s (%dpx)" % (best["dark"][1], best["dark"][0]))
 
-          def role(p):
-              b = os.path.basename(p).lower()
-              return "tinted" if "tint" in b else "dark" if "dark" in b else "any"
+          seg = segment(any_a[..., :3]) if opaque_any else None
+          light, dark, fill, bg_layer, glass = img(any_a[..., :3], any_a[..., 3]), None, None, None, True
+          if seg:
+              light, dark, fill = seg["light"], seg["dark"], seg["bg"]
+              if seg["model"] == "gradient":
+                  bg_layer = img(seg["bgimg"], np.ones((SIZE, SIZE)))
 
-          rows = []
-          for fn in sorted(os.listdir(rdir)):
-              if not fn.lower().endswith(".png"):
-                  continue
-              p = os.path.join(rdir, fn)
-              try:
-                  im = Image.open(p).convert("RGBA")
-              except Exception as e:
-                  print("  skip %s (%s)" % (fn, e)); continue
-              w, h = im.size
-              px = im.load()
-              def samp(y):
-                  r, g, b, a = px[w // 2, y]
-                  return (r / 255, g / 255, b / 255), a / 255
-              (top_rgb, top_a) = samp(max(1, h // 50))
-              (bot_rgb, _) = samp(h - 1 - max(1, h // 50))
-              tf = sum(im.getchannel("A").histogram()[:13]) / (w * h)
-              rows.append(dict(path=p, w=w, h=h, rgb=top_rgb, bot=bot_rgb, a=top_a, tf=tf, role=role(p)))
+          if best["logo"]:
+              logo = arr(best["logo"][2])
+              c = np.median(border(any_a[..., :3]), axis=0)
+              white_logo = float((logo[..., :3].min(-1) > 0.9)[logo[..., 3] > 0.5].mean()) > 0.9
+              light = img(logo[..., :3], logo[..., 3])
+              fill, bg_layer, seg, glass = c, None, True, True
+              dark = img(np.broadcast_to(c, logo[..., :3].shape), logo[..., 3]) if white_logo and kind_of(c) == "colored" and brightness(c) >= 0.30 else None
+              print("  glyph from %s, background colour from %s" % (best["logo"][1], any_fn))
 
-          if not rows:
-              sys.exit("no readable PNG renditions")
+          if own_dark is not None:
+              transparent = (own_dark[..., 3] < 0.05).mean() >= 0.05
+              dark = img(own_dark[..., :3], own_dark[..., 3])
+              print("  using the app's own Dark artwork (%s)" % ("glyph" if transparent else "full tile"))
+              if transparent and not seg and opaque_any:
+                  # no clean segmentation: take the Any colours inside the Dark glyph's shape
+                  edge = np.median(any_a[3:13, :, :3].reshape(-1, 3), axis=0)
+                  top_uniform = (dist(any_a[3:13, :, :3], edge) < 0.04).mean() > 0.97
+                  if top_uniform:
+                      light, fill = img(any_a[..., :3], own_dark[..., 3]), edge
+                  else:
+                      print("  Any is not separable: Light keeps the full tile")
+          elif not seg:
+              print("  full artwork / too complex to separate: same tile in every appearance")
 
-          with open(os.path.join(rdir, "inventory.txt"), "w") as f:
-              for r in rows:
-                  f.write("%s|%d|%d|%s|%s|%s|%s|%s\n" % (r["path"], r["w"], r["h"], *r["rgb"], r["a"], r["tf"]))
-          print("  Inventory (file | size | top-edge rgb | transparent%):")
-          for r in rows:
-              print("    %-34s %dx%d  rgb(%.2f,%.2f,%.2f)  %3.0f%%  [%s]" % (
-                  os.path.basename(r["path"]), r["w"], r["h"], *r["rgb"], r["tf"] * 100, r["role"]))
-
-          name = lambda r: os.path.basename(r["path"])
-          opaque = sorted([r for r in rows if r["role"] == "any" and r["tf"] < 0.01 and r["a"] > 0.99],
-                          key=lambda r: ("any" not in name(r).lower(), -r["w"]))
-          glyphs = sorted([r for r in rows if r["role"] != "tinted" and r["tf"] >= 0.05],
-                          key=lambda r: (r["w"], r["tf"]), reverse=True)
-          dark = next((r for r in glyphs if r["role"] == "dark"), None)
-
-          os.makedirs(os.path.join(out, "Assets"), exist_ok=True)
           assets = os.path.join(out, "Assets")
+          os.makedirs(assets, exist_ok=True)
 
-          # Only a flat opaque tile (no transparent glyph, no Dark glyph): segment it.
-          keyed = key_out_background(opaque[0]["path"]) if (opaque and not glyphs) else None
+          def save(im, name):
+              im.save(os.path.join(assets, name), optimize=True)
+              return name
 
-          bg = None
-          if keyed:
-              bg = "srgb:%.6f,%.6f,%.6f,1" % keyed["bg"]
-              print("  background fill: %s (sampled from the tile border)" % bg)
-          elif glyphs and opaque:
-              t, b = opaque[0]["rgb"], opaque[0]["bot"]
-              bg = "srgb:%.6f,%.6f,%.6f,1" % t
-              print("  background fill: %s (top edge of %s)" % (bg, name(opaque[0])))
-              if max(abs(x - y) for x, y in zip(t, b)) > 0.03:
-                  print("  note: the tile top and bottom colors differ, so it has a gradient that a flat fill drops")
-          else:
-              print("  background fill: none sampled (Icon Composer default fill)")
+          def layer(name, default, dark_name=None, tinted=None, glass=True):
+              l = {"blend-mode": "normal", "glass": glass, "name": name, "opacity": 1}
+              if dark_name:
+                  l["image-name-specializations"] = [
+                      {"value": default}, {"appearance": "dark", "value": dark_name},
+                      {"appearance": "tinted", "value": tinted or default}]
+              else:
+                  l["image-name"] = default
+              return l
 
-          spec = None
-          if dark and opaque:
-              d = Image.open(dark["path"]).convert("RGBA")
-              a = Image.open(opaque[0]["path"]).convert("RGBA")
-              if a.size != d.size:
-                  print("  note: Any is %s, Dark is %s; resizing Any" % (a.size, d.size))
-                  a = a.resize(d.size, Image.LANCZOS)
-              light = Image.merge("RGBA", (*a.split()[:3], d.getchannel("A")))
-              light.save(os.path.join(assets, "AppIcon-light.png"))
-              shutil.copyfile(dark["path"], os.path.join(assets, "AppIcon-dark.png"))
-              print("  light glyph: built AppIcon-light.png (Any colors inside the Dark glyph shape)")
-              print("  dark glyph:  %s" % name(dark))
-              spec = [{"value": "AppIcon-light.png"},
-                      {"appearance": "dark", "value": "AppIcon-dark.png"},
-                      {"appearance": "tinted", "value": "AppIcon-light.png"}]
-          elif keyed and keyed["swap"]:
-              keyed["cut"].save(os.path.join(assets, "AppIcon-light.png"))
-              keyed["dark"].save(os.path.join(assets, "AppIcon-dark.png"))
-              print("  light glyph: AppIcon-light.png (background and holes keyed out)")
-              print("  dark glyph:  AppIcon-dark.png (same shape, filled with the background colour)")
-              spec = [{"value": "AppIcon-light.png"},
-                      {"appearance": "dark", "value": "AppIcon-dark.png"},
-                      {"appearance": "tinted", "value": "AppIcon-light.png"}]
-          elif keyed:
-              keyed["glyph"].save(os.path.join(assets, "AppIcon.png"))
-              print("  glyph layer: AppIcon.png (the tile with its background keyed out)")
-          else:
-              src = (glyphs or opaque or sorted(rows, key=lambda r: -r["w"]))[0]
-              shutil.copyfile(src["path"], os.path.join(assets, "AppIcon.png"))
-              print("  single layer: %s" % name(src))
+          def group(name, l, shadow=True):
+              return {"layers": [l], "lighting": "combined", "name": name, "opacity": 1,
+                      "shadow": {"kind": "neutral" if shadow else "none", "opacity": 0.5},
+                      "specular": shadow, "translucency": {"enabled": False, "value": 0}}
 
-          layer = {"blend-mode": "normal", "glass": True, "name": "AppIcon", "opacity": 1}
-          if spec:
-              layer["image-name-specializations"] = spec
-          else:
-              layer["image-name"] = "AppIcon.png"
-
+          glyph = layer("AppIcon", save(light, "AppIcon-light.png"),
+                        save(dark, "AppIcon-dark.png") if dark is not None else None, glass=glass)
+          groups = [group("Glyph", glyph)]
           icon = {}
-          if (glyphs or keyed) and bg:
-              fill = {"solid": bg}
-              icon["fill-specializations"] = [
-                  {"value": fill},
-                  {"appearance": "dark", "value": "system-dark"},
-                  {"appearance": "tinted", "value": fill},
-              ]
-          icon["groups"] = [{
-              "layers": [layer],
-              "lighting": "combined",
-              "name": "Group",
-              "opacity": 1,
-              "shadow": {"kind": "neutral", "opacity": 0.5},
-              "specular": True,
-              "translucency": {"enabled": False, "value": 0},
-          }]
+          if fill is not None:
+              solid = {"solid": "srgb:%.6f,%.6f,%.6f,1" % tuple(float(x) for x in fill)}
+              icon["fill-specializations"] = [{"value": solid}, {"appearance": "dark", "value": "system-dark"},
+                                              {"appearance": "tinted", "value": solid}]
+          if bg_layer is not None:
+              # first group is drawn in front, so the gradient goes last; Dark and Tinted hide it
+              empty = save(Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0)), "empty.png")
+              l = layer("Background", save(bg_layer, "Background.png"), empty, empty, glass=False)
+              groups.append(group("Background", l, shadow=False))
+          icon["groups"] = groups
           icon["supported-platforms"] = {"squares": "shared"}
           with open(os.path.join(out, "icon.json"), "w", encoding="utf-8") as f:
               json.dump(icon, f, indent=2)
@@ -530,9 +513,9 @@ jobs:
               mkdir -p "$TOOLS/bin"
               GOBIN="$TOOLS/bin" go install github.com/devcxm/carfile-go/cmd/carfile@latest || return 1
             fi
-            python3 -c 'import PIL' 2>/dev/null \
-              || python3 -m pip install -q pillow 2>/dev/null \
-              || python3 -m pip install -q --break-system-packages pillow || return 1
+            python3 -c 'import PIL, numpy' 2>/dev/null \
+              || python3 -m pip install -q pillow numpy 2>/dev/null \
+              || python3 -m pip install -q --break-system-packages pillow numpy || return 1
           }
 
           # usage: try_generations <car> <output> [asset-name]

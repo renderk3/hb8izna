@@ -24,11 +24,23 @@
           "glass": true,
           "name": "AppIcon",
           "opacity": 1,
-          "image-name": "AppIcon.png"
+          "image-name-specializations": [
+            {
+              "value": "AppIcon-light.png"
+            },
+            {
+              "appearance": "dark",
+              "value": "AppIcon-dark.png"
+            },
+            {
+              "appearance": "tinted",
+              "value": "AppIcon-light.png"
+            }
+          ]
         }
       ],
       "lighting": "combined",
-      "name": "Group",
+      "name": "Glyph",
       "opacity": 1,
       "shadow": {
         "kind": "neutral",

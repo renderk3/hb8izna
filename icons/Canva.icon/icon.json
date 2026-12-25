@@ -1,4 +1,21 @@
 {
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "srgb:0.458824,0.388235,0.972549,1"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": "system-dark"
+    },
+    {
+      "appearance": "tinted",
+      "value": {
+        "solid": "srgb:0.458824,0.388235,0.972549,1"
+      }
+    }
+  ],
   "groups": [
     {
       "layers": [
@@ -7,17 +24,64 @@
           "glass": true,
           "name": "AppIcon",
           "opacity": 1,
-          "image-name": "AppIcon.png"
+          "image-name-specializations": [
+            {
+              "value": "AppIcon-light.png"
+            },
+            {
+              "appearance": "dark",
+              "value": "AppIcon-dark.png"
+            },
+            {
+              "appearance": "tinted",
+              "value": "AppIcon-light.png"
+            }
+          ]
         }
       ],
       "lighting": "combined",
-      "name": "Group",
+      "name": "Glyph",
       "opacity": 1,
       "shadow": {
         "kind": "neutral",
         "opacity": 0.5
       },
       "specular": true,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      }
+    },
+    {
+      "layers": [
+        {
+          "blend-mode": "normal",
+          "glass": false,
+          "name": "Background",
+          "opacity": 1,
+          "image-name-specializations": [
+            {
+              "value": "Background.png"
+            },
+            {
+              "appearance": "dark",
+              "value": "empty.png"
+            },
+            {
+              "appearance": "tinted",
+              "value": "empty.png"
+            }
+          ]
+        }
+      ],
+      "lighting": "combined",
+      "name": "Background",
+      "opacity": 1,
+      "shadow": {
+        "kind": "none",
+        "opacity": 0.5
+      },
+      "specular": false,
       "translucency": {
         "enabled": false,
         "value": 0

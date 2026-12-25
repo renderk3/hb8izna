@@ -1,2 +1,0 @@
-icons/_renditions/Snapchat/AppIcon__AppIcon-AppStore-Tinted.png|1024|1024|0.6705882352941176|0.6705882352941176|0.6705882352941176|1.0|0.0
-icons/_renditions/Snapchat/AppIcon__AppIcon-AppStore.png|1024|1024|1.0|0.9725490196078431|0.00784313725490196|1.0|0.0

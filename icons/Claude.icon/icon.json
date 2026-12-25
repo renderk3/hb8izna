@@ -2,7 +2,7 @@
   "fill-specializations": [
     {
       "value": {
-        "solid": "srgb:0.850980,0.466667,0.341176,1"
+        "solid": "srgb:0.858824,0.419608,0.278431,1"
       }
     },
     {
@@ -12,7 +12,7 @@
     {
       "appearance": "tinted",
       "value": {
-        "solid": "srgb:0.850980,0.466667,0.341176,1"
+        "solid": "srgb:0.858824,0.419608,0.278431,1"
       }
     }
   ],
@@ -40,7 +40,7 @@
         }
       ],
       "lighting": "combined",
-      "name": "Group",
+      "name": "Glyph",
       "opacity": 1,
       "shadow": {
         "kind": "neutral",

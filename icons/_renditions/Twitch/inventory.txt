@@ -1,3 +1,0 @@
-icons/_renditions/Twitch/TwitchAppIcon__Twitch Dark No Alpha.png|1024|1024|0.19215686274509805|0.19215686274509805|0.19215686274509805|1.0|0.0
-icons/_renditions/Twitch/TwitchAppIcon__Twitch Light Unchecked Alpha.png|1024|1024|0.5725490196078431|0.27450980392156865|1.0|1.0|0.0
-icons/_renditions/Twitch/TwitchAppIcon__Twitch Tinted Unchecked Alpha.png|1024|1024|0.0|0.0|0.0|1.0|0.0

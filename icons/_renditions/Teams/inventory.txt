@@ -1,3 +1,0 @@
-icons/_renditions/Teams/AppIcon__iOS-Release-Dark-1024x1024.png|1024|1024|0.0|0.0|0.0|0.0|0.6548738479614258
-icons/_renditions/Teams/AppIcon__iOS-Release-Light-1024x1024.png|1024|1024|1.0|1.0|1.0|1.0|0.0
-icons/_renditions/Teams/AppIcon__iOS-Release-Tinted-1024x1024.png|1024|1024|0.0|0.0|0.0|0.0|0.6548748016357422

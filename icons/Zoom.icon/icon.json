@@ -2,7 +2,7 @@
   "fill-specializations": [
     {
       "value": {
-        "solid": "srgb:0.000000,0.458824,0.949020,1"
+        "solid": "srgb:0.000000,0.352941,0.929412,1"
       }
     },
     {
@@ -12,7 +12,7 @@
     {
       "appearance": "tinted",
       "value": {
-        "solid": "srgb:0.000000,0.458824,0.949020,1"
+        "solid": "srgb:0.000000,0.352941,0.929412,1"
       }
     }
   ],
@@ -40,13 +40,48 @@
         }
       ],
       "lighting": "combined",
-      "name": "Group",
+      "name": "Glyph",
       "opacity": 1,
       "shadow": {
         "kind": "neutral",
         "opacity": 0.5
       },
       "specular": true,
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      }
+    },
+    {
+      "layers": [
+        {
+          "blend-mode": "normal",
+          "glass": false,
+          "name": "Background",
+          "opacity": 1,
+          "image-name-specializations": [
+            {
+              "value": "Background.png"
+            },
+            {
+              "appearance": "dark",
+              "value": "empty.png"
+            },
+            {
+              "appearance": "tinted",
+              "value": "empty.png"
+            }
+          ]
+        }
+      ],
+      "lighting": "combined",
+      "name": "Background",
+      "opacity": 1,
+      "shadow": {
+        "kind": "none",
+        "opacity": 0.5
+      },
+      "specular": false,
       "translucency": {
         "enabled": false,
         "value": 0

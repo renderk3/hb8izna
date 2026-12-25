@@ -1,3 +1,0 @@
-icons/_renditions/Messenger/AppIcon__AppIcon-Any.png|1024|1024|1.0|1.0|1.0|1.0|0.0
-icons/_renditions/Messenger/AppIcon__AppIcon-Dark.png|1024|1024|0.0|0.0|0.0|0.0|0.5910530090332031
-icons/_renditions/Messenger/AppIcon__AppIcon-Tinted.png|1024|1024|0.0|0.0|0.0|1.0|0.0

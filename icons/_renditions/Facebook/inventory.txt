@@ -1,3 +1,0 @@
-icons/_renditions/Facebook/Icon-Production__Icon-Production-Any-1024x1024.png|1024|1024|0.03137254901960784|0.4|1.0|1.0|0.0
-icons/_renditions/Facebook/Icon-Production__Icon-Production-Dark-1024x1024.png|1024|1024|0.0|0.0|0.0|0.0|0.7956171035766602
-icons/_renditions/Facebook/Icon-Production__Icon-Production-Tint-1024x1024.png|1024|1024|0.0|0.0|0.0|1.0|0.0

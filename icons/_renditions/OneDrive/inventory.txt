@@ -1,3 +1,0 @@
-icons/_renditions/OneDrive/AppIcon__Icon-Dark-1024x1024.png|1024|1024|0.18823529411764706|0.18823529411764706|0.18823529411764706|0.996078431372549|0.0
-icons/_renditions/OneDrive/AppIcon__Icon-Light-1024x1024.png|1024|1024|1.0|1.0|1.0|1.0|0.0
-icons/_renditions/OneDrive/AppIcon__Icon-Tinted-1024x1024.png|1024|1024|0.0|0.0|0.0|1.0|0.0
